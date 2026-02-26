@@ -1,0 +1,14 @@
+.details {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.details td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.details td:first-child {
+  width: 200px;
+  background: #f5f5f5;
+}

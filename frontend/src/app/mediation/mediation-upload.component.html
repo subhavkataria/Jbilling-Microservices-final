@@ -1,0 +1,102 @@
+<!-- Legacy jBilling style upload form -->
+<div class="column-hold">
+  <div class="heading">
+    <strong>Upload CDR File</strong>
+  </div>
+
+  <div *ngIf="error" class="msg-box error">{{ error }}</div>
+  <div *ngIf="success" class="msg-box success">{{ success }}</div>
+
+  <div class="box">
+    <div class="sub-box">
+      <form (ngSubmit)="upload()" #uploadForm="ngForm">
+        <fieldset>
+          <legend>CDR File Upload</legend>
+          
+          <div class="form-columns">
+            <div class="form-group">
+              <label for="configId">Configuration</label>
+              <select id="configId" 
+                      name="configId" 
+                      [(ngModel)]="configId" 
+                      required>
+                <option value="" disabled>Select Configuration</option>
+                <option *ngFor="let config of configurations" [value]="config.id">
+                  {{ config.name }} (ID: {{ config.id }})
+                </option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="cdrFile">Select CDR File (CSV)</label>
+              <input type="file" 
+                     id="cdrFile"
+                     name="cdrFile"
+                     (change)="onFileSelected($event)" 
+                     accept=".csv,.txt" 
+                     required>
+            </div>
+            
+            <div class="form-group" *ngIf="selectedFile">
+              <label>File Information</label>
+              <div class="file-info">
+                <p><strong>Name:</strong> {{ selectedFile.name }}</p>
+                <p><strong>Size:</strong> {{ formatFileSize(selectedFile.size) }}</p>
+                <p><strong>Type:</strong> {{ selectedFile.type || 'text/csv' }}</p>
+                <p><strong>Last Modified:</strong> {{ selectedFile.lastModified | date:'M/d/yy h:mm:ss a' }}</p>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Processing Options</label>
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" [(ngModel)]="validateOnly" name="validateOnly">
+                  Validate Only (Don't Process)
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" [(ngModel)]="skipDuplicates" name="skipDuplicates">
+                  Skip Duplicate Records
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" [(ngModel)]="generateReport" name="generateReport">
+                  Generate Processing Report
+                </label>
+              </div>
+            </div>
+          </div>
+          
+          <p class="help-text">
+            Upload a CSV file containing Call Detail Records (CDR) for processing.
+            Supported formats: CSV, TXT. Maximum file size: 100MB.
+          </p>
+        </fieldset>
+
+        <div class="btn-box buttons">
+          <ul>
+            <li>
+              <button type="submit" 
+                      class="submit save" 
+                      [disabled]="loading || !uploadForm.form.valid">
+                <span>{{ loading ? 'Uploading...' : 'Upload & Process' }}</span>
+              </button>
+            </li>
+            <li>
+              <a class="submit cancel" (click)="cancel()">
+                <span>Cancel</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Progress indicator -->
+  <div *ngIf="loading" class="progress-box">
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="uploadProgress"></div>
+    </div>
+    <p>{{ uploadStatus }}</p>
+  </div>
+</div>

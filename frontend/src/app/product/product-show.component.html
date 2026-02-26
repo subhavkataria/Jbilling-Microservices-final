@@ -1,0 +1,187 @@
+<div id="main" *ngIf="product">
+  <div class="column-hold">
+    <div class="heading">
+      <strong>{{product.description || product.internalNumber}}</strong>
+    </div>
+    
+    <div class="box">
+      <div class="sub-box">
+        <table class="dataTable" cellspacing="0" cellpadding="0">
+          <tbody>
+            <tr>
+              <td>Product Id</td>
+              <td class="value">{{product.id}}</td>
+            </tr>
+            <tr>
+              <td>Product Code</td>
+              <td class="value">{{product.internalNumber}}</td>
+            </tr>
+            <tr>
+              <td>GL Code</td>
+              <td class="value">{{product.glCode || ''}}</td>
+            </tr>
+            <tr>
+              <td>Asset Management</td>
+              <td class="value">{{product.assetManagementEnabled ? 'Yes' : 'No'}}</td>
+            </tr>
+            <tr>
+              <td>Availability Start Date:</td>
+              <td class="value">{{product.activeSince || ''}}</td>
+            </tr>
+            <tr>
+              <td>Availability End Date:</td>
+              <td class="value">{{product.activeUntil || ''}}</td>
+            </tr>
+            <tr>
+              <td>Product Price</td>
+              <td class="value">{{prices[0]?.price || ''}}</td>
+            </tr>
+            <tr>
+              <td>Allows decimal quantity</td>
+              <td class="value">{{product.hasDecimals ? 'Yes' : 'No'}}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="description" *ngIf="product.description">
+          {{product.description}}
+        </p>
+
+        <div class="box-cards box-cards-open">
+          <div class="box-cards-title">
+            <span>CATEGORIES</span>
+          </div>
+          <div class="box-card-hold">
+            <div class="content">
+              <div class="category-tags">
+                <span class="category-tag" *ngFor="let cat of categories">
+                  {{cat.description}}
+                </span>
+              </div>
+              <p *ngIf="categories.length === 0">No categories assigned</p>
+            </div>
+            <div class="category-note">* Categories with Asset Management</div>
+          </div>
+        </div>
+
+        <div class="box-cards box-cards-open">
+          <div class="box-cards-title">
+            <span>ORDER META FIELDS</span>
+          </div>
+          <div class="box-card-hold">
+            <div class="content">
+              <p *ngIf="!product.id">No order meta fields</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-cards box-cards-open">
+          <div class="box-cards-title">
+            <span>DEPENDENCIES</span>
+          </div>
+          <div class="box-card-hold">
+            <div class="content">
+              <table class="dataTable" width="100%" *ngIf="dependencies.length > 0">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Item/Category</th>
+                    <th>Min</th>
+                    <th>Max</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let dep of dependencies">
+                    <td>{{dep.dtype}}</td>
+                    <td>{{dep.dependentItemId || dep.dependentItemTypeId}}</td>
+                    <td>{{dep.minimum || 'N/A'}}</td>
+                    <td>{{dep.maximum || 'N/A'}}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p *ngIf="dependencies.length === 0">No dependencies</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-cards" *ngIf="product.standardPartnerPercentage || product.masterPartnerPercentage">
+          <div class="box-cards-title">
+            <span>PARTNER COMMISSIONS</span>
+          </div>
+          <div class="box-card-hold">
+            <div class="content">
+              <table class="dataTable" cellspacing="0" cellpadding="0">
+                <tbody>
+                  <tr *ngIf="product.standardPartnerPercentage">
+                    <td>Standard Partner</td>
+                    <td class="value">{{product.standardPartnerPercentage}}%</td>
+                  </tr>
+                  <tr *ngIf="product.masterPartnerPercentage">
+                    <td>Master Partner</td>
+                    <td class="value">{{product.masterPartnerPercentage}}%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-cards box-cards-open" *ngIf="prices.length > 0">
+          <div class="box-cards-title">
+            <span>PRICES</span>
+          </div>
+          <div class="box-card-hold">
+            <div class="content">
+              <table class="dataTable" cellspacing="0" cellpadding="0" width="100%">
+                <thead>
+                  <tr>
+                    <th>Currency</th>
+                    <th>Price</th>
+                    <th>Precedence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let price of prices">
+                    <td class="value">{{price.currencyId}}</td>
+                    <td class="value">{{price.price | number:'1.2-2'}}</td>
+                    <td class="value">{{price.precedence}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-cards" *ngIf="product.reservationDuration">
+          <div class="box-cards-title">
+            <span>RESERVATION</span>
+          </div>
+          <div class="box-card-hold">
+            <div class="content">
+              <table class="dataTable" cellspacing="0" cellpadding="0">
+                <tbody>
+                  <tr>
+                    <td>Reservation Duration</td>
+                    <td class="value">{{product.reservationDuration}} minutes</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="btn-box">
+      <a class="submit copy" (click)="copyProduct()">
+        <span>COPY PRODUCT</span>
+      </a>
+      <a class="submit edit" [routerLink]="['/product/edit', product.id]">
+        <span>EDIT</span>
+      </a>
+      <a class="submit delete" (click)="deleteProduct()">
+        <span>DELETE</span>
+      </a>
+    </div>
+  </div>
+</div>

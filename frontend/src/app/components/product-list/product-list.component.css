@@ -1,0 +1,33 @@
+.product-list {
+  padding: 20px;
+}
+
+.language-selector {
+  margin-bottom: 20px;
+}
+
+.language-selector button {
+  margin-right: 10px;
+  padding: 8px 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.deleted {
+  color: #ff0000;
+}
+
+em {
+  display: block;
+  font-size: 0.9em;
+  color: #666;
+}

@@ -1,0 +1,1048 @@
+/* Legacy jBilling Panels Layout */
+* {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#main {
+  overflow: hidden;
+  height: 1%;
+  padding: 9px 30px 54px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+/* Left Column - Categories/Filters */
+#left-column {
+  width: 150px;
+  float: left;
+  position: relative;
+  top: -10px;
+}
+
+#left-column > * {
+  margin-top: 10px;
+}
+
+/* Accordion Filters */
+.accordion {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: none;
+  overflow: visible;
+}
+
+.accordion li {
+  vertical-align: top;
+  height: auto;
+  overflow: visible;
+  border-bottom: 1px solid #e0e0e0;
+  background: white;
+  margin-bottom: 0;
+}
+
+.accordion li:last-child {
+  border-bottom: none;
+}
+
+.accordion li span.title {
+  display: block;
+  line-height: 30px;
+  padding: 0 30px 0 8px;
+  color: #383838;
+  font-weight: normal;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: white;
+  position: relative;
+}
+
+.accordion li span.active {
+  font-weight: 700;
+}
+
+.accordion li a.delete {
+  width: 12px;
+  height: 12px;
+  text-indent: -9999px;
+  overflow: hidden;
+  background: #dc3545;
+  border-radius: 2px;
+  position: absolute;
+  right: 8px;
+  top: 9px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.accordion li a.delete::before,
+.accordion li a.delete::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 2px;
+  background: white;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.accordion li a.delete::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.accordion li a.delete:hover {
+  background: #c82333;
+}
+
+.accordion li .slide {
+  overflow: hidden;
+  width: 148px;
+  clear: both;
+  padding: 0px 4px 0 0;
+}
+
+.accordion li .slide .input-row {
+  overflow: hidden;
+  height: 1%;
+  padding-bottom: 7px;
+/*  */}
+
+.accordion li .slide .input-row .input-bg {
+  width: 91px;
+  height: 24px;
+  overflow: hidden;
+  float: right;
+  padding: 1px;
+  margin-right: 10px;
+}
+
+.accordion li .slide .input-row .select-filter,
+.accordion li .slide .input-row .select-bg {
+  width: 90px;
+  height: 24px;
+  overflow: hidden;
+  float: right;
+  margin-right: 10px;
+  padding: 1px;
+}
+
+.accordion li .slide .input-row .select-filter select,
+.accordion li .slide .input-row .select-bg select {
+  width: 75px;
+  float: right;
+}
+
+.accordion li .slide .input-bg input {
+  width: 85px;
+  height: 16px;
+  float: left;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  background: white;
+  padding: 3px 0 3px 5px;
+  color: #383838;
+}
+
+.accordion li .slide label {
+  float: right;
+  line-height: 26px;
+  width: 37px;
+  font-size: 12px;
+}
+
+/* Filters Box */
+#filters {
+  box-shadow: none;
+  background-color: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  border-width: 0 1px 1px 1px;
+  border-radius: 3px;
+  padding: 0;
+}
+
+#filters .submit, #filters .submit2 {
+  padding: 0;
+}
+
+.btn-hold {
+  overflow: hidden;
+  padding: 8px;
+  height: auto;
+  margin-bottom: 0;
+  background: #f7f7f7;
+}
+
+.btn-hold .submit {
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+.btn-hold .submit:last-child {
+  margin-bottom: 0;
+}
+
+/* Columns Holder */
+.columns-holder {
+  overflow: hidden;
+  height: 1%;
+}
+
+.columns-holder .column {
+  width: 50%;
+  float: left;
+  position: relative;
+}
+
+/* Viewport */
+#viewport {
+  overflow: hidden;
+  width: 200%;
+}
+
+#viewport .panel {
+  width: 25%;
+}
+
+.column-hold {
+  border-radius: 3px;
+  padding-left: 10px;
+}
+
+/* Table Box Styles */
+.table-box {
+  margin: 0 auto;
+  background: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  border-radius: 3px 3px 0 0;
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 1px 6px 0px inset;
+}
+
+.table-scroll {
+  overflow: auto;
+}
+
+.table-box table {
+  width: 100%;
+  margin: 0;
+  border-spacing: 0px;
+  padding: 0px;
+  border-collapse: separate;
+  background: #f7f7f7;
+  position: relative;
+}
+
+.table-box th {
+  background-color: #C6CFFF;
+  background-image: linear-gradient(top, #C6CFFF 0%, #C6CFFF 3%, #C6CFFF 100%);
+  position: relative;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #067ead;
+  border-width: 1px 0 1px 0;
+  text-align: left;
+  text-shadow: rgba(255, 255, 255, 0.4) 0 1px 0;
+  color: #067ead;
+  height: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 3px 0 3px 15px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.table-box th:hover {
+  background-color: #b5c0ff;
+}
+
+.table-box tbody tr {
+  border: 5px solid transparent;
+  vertical-align: middle;
+  width: 100%;
+  height: 30px;
+  cursor: pointer;
+}
+
+.table-box tbody tr.active {
+  background-color: #E7EDFF;
+}
+
+.table-box tbody tr:hover td,
+.table-box tbody tr.active td {
+  background: #E7EDFF;
+}
+
+.table-box tbody td {
+  background-color: white;
+  border-top: 1px solid #dbdbdb;
+  border-bottom: 2px solid #dbdbdb;
+  height: 52px;
+  vertical-align: middle;
+  padding: 3px 0;
+  color: #343434;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.table-box tbody tr.active td {
+  font-weight: bold;
+}
+
+.table-box tbody td:first-child {
+  padding: 3px 0 3px 15px;
+}
+
+.table-box tbody td a {
+  color: #343434;
+  text-decoration: none;
+}
+
+.table-box tbody td a:hover {
+  text-decoration: none;
+}
+
+.table-box tbody td strong {
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.table-box tbody td em {
+  color: #bfbfbf;
+  font-style: normal;
+  display: block;
+}
+
+/* Heading Styles */
+.heading {
+  background-color: #C6CFFF;
+  background-image: linear-gradient(top, #C6CFFF 0%, #C6CFFF 3%, #C6CFFF 100%);
+  border-radius: 3px 3px 0 0;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #067ead;
+  text-shadow: rgba(255, 255, 255, 0.4) 0 1px 0;
+  color: #067ead;
+  height: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0 9px 0 10px;
+}
+
+.heading strong {
+  line-height: 30px;
+}
+
+/* Box Styles */
+.box {
+  background: #ececec;
+  border: solid #bbbbbb;
+  border-width: 0 1px 1px 1px;
+  overflow: hidden;
+  margin: 0 0 15px 0;
+  height: 1%;
+  position: relative;
+  box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.2) inset;
+  border-radius: 0 0 6px 3px;
+}
+
+.sub-box {
+  background-color: white;
+  border: 1px solid #dbdbdb;
+  padding: 10px 20px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px 0px rgba(0, 0, 0, 0.15);
+}
+
+/* Data Table Styles */
+.dataTable {
+  margin: 6px 0 10px;
+  padding: 0;
+  overflow: hidden;
+  line-height: 22px;
+}
+
+.dataTable td {
+  color: #bfbfbf;
+  vertical-align: top;
+}
+
+.dataTable td.value {
+  color: #858585;
+  margin: 0;
+  padding: 0 10px;
+}
+
+/* Description Paragraph */
+p.description {
+  font-size: 14px;
+  padding: 18px 0;
+  color: #757575;
+  margin: 0;
+  line-height: 16px;
+}
+
+/* Button Styles */
+.btn-box {
+  overflow: hidden;
+  padding: 10px 6px;
+  margin-bottom: 10px;
+  text-align: right;
+}
+
+.btn-box a {
+  display: inline-block;
+  margin-left: 5px;
+}
+
+#left-column .btn-box {
+  padding: 10px 0;
+}
+
+#left-column .btn-box .submit {
+  width: 133px;
+  margin: 0 auto;
+  display: block;
+}
+
+button, .submit, a.submit {
+  background: linear-gradient(to bottom, #7582C4 0%, #6471B5 100%);
+  border-radius: 3px;
+  text-shadow: rgba(0, 0, 0, 0.4) 0 -1px 0;
+  border: 1px solid #4a5694;
+  color: white;
+  font-weight: bold;
+  font-size: 11px;
+  line-height: 30px;
+  height: 30px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-align: center;
+  width: auto;
+  min-width: 100px;
+  position: relative;
+  cursor: pointer;
+  padding: 0 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+button:hover, .submit:hover, a.submit:hover {
+  background: linear-gradient(to bottom, #6471B5 0%, #5563a4 100%);
+  text-decoration: none;
+}
+
+/* Detail Section Styles */
+.detail-section {
+  margin-bottom: 20px;
+  padding: 0 20px;
+}
+
+.detail-section h4 {
+  margin: 0;
+  color: #067ead;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  background: #C6CFFF;
+  border: 1px solid #067ead;
+  border-radius: 3px 3px 0 0;
+  text-shadow: rgba(255, 255, 255, 0.4) 0 1px 0;
+}
+
+.detail-row {
+  overflow: hidden;
+  padding: 8px 10px;
+  background: white;
+  border-left: 1px solid #dbdbdb;
+  border-right: 1px solid #dbdbdb;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.detail-row:last-child {
+  border-radius: 0 0 3px 3px;
+}
+
+.detail-row label {
+  float: left;
+  width: 180px;
+  font-weight: normal;
+  color: #bfbfbf;
+  font-size: 12px;
+}
+
+.detail-row span {
+  color: #858585;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Box Cards Styles */
+.box-cards {
+  margin: 0 20px 0;
+  padding: 10px 0 0 0;
+}
+
+.box-cards.box-cards-open {
+  display: block;
+}
+
+.box-cards-title {
+  height: 30px;
+  background-color: #C6CFFF;
+  background-image: linear-gradient(top, #C6CFFF 0%, #C6CFFF 3%, #C6CFFF 100%);
+  border-radius: 3px 3px 0 0;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #067ead;
+}
+
+.box-cards-title span {
+  font-size: 11px;
+  font-weight: bold;
+  color: #067ead;
+  line-height: 30px;
+  padding-right: 35px;
+  padding-left: 7px;
+  text-shadow: rgba(255, 255, 255, 0.4) 0 1px 0;
+  text-transform: uppercase;
+}
+
+.box-card-hold {
+  padding: 10px 10px 25px;
+  border: 1px solid #bbbbbb;
+  border-top: none;
+}
+
+.box-card-hold .content {
+  overflow: hidden;
+  padding: 14px 0 0;
+  width: auto;
+}
+
+/* Cloud List Styles */
+ul.cloud {
+  list-style: none;
+  list-style-position: inside;
+  margin: 0;
+  padding: 0;
+}
+
+ul.cloud li {
+  border-radius: 5px;
+  background-color: #3a3a3a;
+  color: #eeeeee;
+  float: left;
+  font-weight: bold;
+  margin: 3px;
+  padding: 3px;
+  text-align: center;
+  list-style: none;
+}
+
+ul.cloud li a {
+  color: #eeeeee;
+  text-decoration: none;
+}
+
+/* Normal span for notes */
+span.normal {
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 24px;
+}
+
+/* Pager Box */
+.pager-box {
+  overflow: hidden;
+  height: 1%;
+  padding: 10px;
+  background: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  border-top: none;
+}
+
+.pager-box .row {
+  clear: both;
+  overflow: auto;
+  margin-bottom: 0;
+}
+
+.pager-box .row.left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pager-box .show-label {
+  font-size: 12px;
+  color: #383838;
+  font-weight: normal;
+  margin-right: 5px;
+}
+
+.pager-box .page-size-link {
+  color: #067ead;
+  text-decoration: none;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 5px;
+}
+
+.pager-box .page-size-link:hover {
+  text-decoration: underline;
+}
+
+.pager-box .page-size-link.active {
+  font-weight: bold;
+  color: #383838;
+  text-decoration: none;
+  cursor: default;
+}
+
+.pager-box .download-link {
+  color: #067ead;
+  text-decoration: none;
+  font-size: 12px;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.pager-box .download-link:hover {
+  text-decoration: underline;
+}
+
+.pager-box .pagination-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.pager-box .page-link {
+  color: #067ead;
+  text-decoration: none;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+}
+
+.pager-box .page-link:hover:not(.disabled) {
+  text-decoration: underline;
+}
+
+.pager-box .page-link.active {
+  font-weight: bold;
+  color: #383838;
+  text-decoration: none;
+  cursor: default;
+  border: 1px solid #067ead;
+  background: #E7EDFF;
+  border-radius: 3px;
+}
+
+.pager-box .page-link.disabled {
+  color: #ccc;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/* Filters - matching legacy jBilling exactly */
+#filters {
+  box-shadow: rgba(0, 0, 0, 0.25) 0 0px 6px 0px inset;
+  background-color: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  border-width: 0 1px 1px 1px;
+  border-radius: 3px;
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+}
+
+.accordion {
+  margin: -10px 0 0;
+  padding: 0;
+  list-style: none;
+  border: solid #e0e0e0;
+  border-width: 0 1px;
+  overflow: visible;
+}
+
+.accordion li {
+  vertical-align: top;
+  height: auto;
+  overflow: visible;
+  border-bottom: 1px solid #bbbbbb;
+  background: #f7f7f7;
+}
+
+.accordion li .filter-header {
+  height: 30px;
+  background: #f7f7f7;
+  border-bottom: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.accordion li span.title {
+  display: block;
+  line-height: 30px;
+  padding: 0 8px;
+  color: #383838;
+  font-weight: normal;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: #f7f7f7;
+  position: relative;
+  cursor: pointer;
+}
+
+.accordion li .filter-content {
+  display: none;
+  padding: 8px;
+  background: #f7f7f7;
+  overflow: visible;
+}
+
+.accordion li.expanded .filter-content {
+  display: block;
+}
+
+.accordion li .filter-content .input-row {
+  overflow: hidden;
+  height: auto;
+  padding-bottom: 7px;
+  clear: both;
+}
+
+.accordion li .filter-content .input-row .input-bg {
+  width: 100%;
+  height: 24px;
+  overflow: hidden;
+  float: none;
+  padding: 1px;
+  margin: 0 0 4px 0;
+}
+
+.accordion li .filter-content .input-row .select-bg {
+  width: 100%;
+  height: 24px;
+  overflow: hidden;
+  float: none;
+  margin: 0 0 4px 0;
+  padding: 1px;
+  background: white;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+}
+
+.accordion li .filter-content .input-row .select-bg select {
+  width: 100%;
+  height: 22px;
+  border: none;
+  background: white;
+  color: #383838;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: normal;
+  padding: 2px 4px;
+  outline: none;
+}
+
+.accordion li .filter-content .input-bg input {
+  width: 100%;
+  height: 20px;
+  float: none;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  background: white;
+  padding: 2px 5px;
+  color: #383838;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: normal;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.accordion li .filter-content .input-bg input:focus,
+.accordion li .filter-content .select-bg select:focus {
+  border-color: #067ead;
+  box-shadow: 0 0 3px rgba(6, 126, 173, 0.3);
+}
+
+.accordion li .filter-content .input-row label {
+  display: block;
+  color: #858585;
+  font-size: 11px;
+  font-weight: normal;
+  margin: 2px 0 0 2px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.accordion li span.active {
+  font-weight: bold;
+}
+
+.accordion li a.delete {
+  display: block;
+  width: 12px;
+  height: 12px;
+  text-indent: -9999px;
+  overflow: hidden;
+  background: #dc3545;
+  border-radius: 2px;
+  position: absolute;
+  right: 10px;
+  top: 9px;
+  padding: 0;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.accordion li a.delete::before,
+.accordion li a.delete::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 2px;
+  background: white;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.accordion li a.delete::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.accordion li a.delete:hover {
+  background: #c82333;
+}
+
+
+
+
+
+/* Buttons - matching legacy jBilling exactly */
+.btn-hold {
+  overflow: visible;
+  padding: 10px 6px;
+  height: 1%;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-hold .submit {
+  margin-bottom: 10px;
+}
+
+.submit2, .submit {
+  background-color: #6471B5;
+  background-image: linear-gradient(to bottom, #6471B5 0%, #6471B5 100%);
+  border-radius: 2px;
+  box-shadow: #a7ceaa 0 1px 0 inset;
+  text-shadow: rgba(0, 0, 0, 0.4) 0 -1px 0;
+  border: 1px solid #35642b;
+  color: #f8f8f8;
+  font-weight: bold;
+  font-size: 11px;
+  line-height: 26px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  width: 133px;
+  position: relative;
+  float: left;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+.submit2:hover, .submit2:focus {
+  color: #000000;
+}
+
+.submit:hover, .submit:focus {
+  color: #000000;
+}
+
+.submit2:hover, .submit:hover {
+  text-decoration: none;
+}
+
+.submit2 span {
+  padding-left: 14px;
+  overflow: hidden;
+}
+
+.submit span {
+  padding-left: 14px;
+  overflow: hidden;
+}
+
+.submit2 {
+  width: 60px;
+  float: left;
+}
+
+.submit2.save {
+  margin-right: 10px;
+  float: left;
+}
+
+.submit2.load {
+  float: left;
+}
+
+.submit2 span {
+  padding: 0 0 0 12px;
+}
+
+.btn-hold .row {
+  clear: both;
+  overflow: hidden;
+  margin-top: 0;
+}
+
+/* Recent Items Section */
+.menu-items {
+  margin-top: 10px;
+}
+
+.menu-items .heading {
+  background-color: #C6CFFF;
+  background-image: linear-gradient(to bottom, #C6CFFF 0%, #C6CFFF 3%, #C6CFFF 100%);
+  border-radius: 3px 3px 0 0;
+  border: 1px solid #067ead;
+  text-shadow: rgba(255, 255, 255, 0.4) 0 1px 0;
+  color: #067ead;
+  height: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0 9px 0 10px;
+}
+
+.menu-items .heading strong {
+  line-height: 30px;
+}
+
+.menu-items .list {
+  background: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  border-top: none;
+  border-radius: 0 0 3px 3px;
+  box-shadow: rgba(0, 0, 0, 0.25) 0 0px 6px 0px inset;
+}
+
+.menu-items .list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-items .list li {
+  border-bottom: 1px solid #e0e0e0;
+  padding: 8px 10px;
+}
+
+.menu-items .list li:last-child {
+  border-bottom: none;
+}
+
+.menu-items .list li a {
+  color: #383838;
+  text-decoration: none;
+  font-size: 11px;
+  display: block;
+}
+
+.menu-items .list li a:hover {
+  color: #067ead;
+  text-decoration: underline;
+}
+
+.menu-items .list li span {
+  color: #999;
+  font-size: 11px;
+}
+
+/* Dropdown for Add Filter */
+.dropdown {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.dropdown .submit {
+  width: 100%;
+}
+
+.dropdown .drop {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 2px solid #067ead;
+  border-radius: 3px;
+  box-shadow: 0 -4px 12px rgba(0,0,0,0.4);
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 999999;
+  margin-bottom: 5px;
+}
+
+.dropdown.open .drop {
+  display: block;
+}
+
+.dropdown .drop ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: white;
+}
+
+.dropdown .drop ul li {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: white;
+  border-bottom: 1px solid #cfcfcf;
+}
+
+.dropdown .drop ul li:last-child {
+  border-bottom: none;
+}
+
+.dropdown .drop ul li a {
+  display: block;
+  padding: 12px 15px;
+  color: #383838;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  background: white;
+  letter-spacing: 0.5px;
+}
+
+.dropdown .drop ul li a:hover {
+  background: #C6CFFF;
+  color: #067ead;
+}
+
+

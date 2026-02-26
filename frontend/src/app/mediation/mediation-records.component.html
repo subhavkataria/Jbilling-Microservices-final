@@ -1,0 +1,113 @@
+<div class="column-hold">
+  <div class="column">
+    <div class="heading">
+      <strong>Mediation Records</strong>
+      <em>Process ID: {{processId}}</em>
+    </div>
+
+    <div class="box" *ngIf="error">
+      <div class="msg-box error">
+        {{error}}
+        <button (click)="loadRecords()">Retry</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="form-box">
+        <div class="row">
+          <div class="column">
+            <label>Status Filter:</label>
+            <select [(ngModel)]="statusFilter" (change)="applyFilters()">
+              <option value="">All Statuses</option>
+              <option value="done_and_billable">Billable</option>
+              <option value="done_and_not_billable">Not Billable</option>
+              <option value="error_detected">Error Detected</option>
+              <option value="error_declared">Error Declared</option>
+            </select>
+          </div>
+          <div class="column">
+            <label>Date Filter:</label>
+            <input type="date" [(ngModel)]="dateFilter" (change)="applyFilters()">
+          </div>
+          <div class="column">
+            <button class="submit" (click)="clearFilters()">Clear Filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-box">
+      <div class="loading" *ngIf="loading">Loading records...</div>
+      
+      <div class="table-scroll" *ngIf="!loading">
+        <table *ngIf="records.length > 0">
+          <thead>
+            <tr>
+              <th>Record Key</th>
+              <th>Status</th>
+              <th>Event Date</th>
+              <th>Quantity</th>
+              <th>Order ID</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of records; trackBy: trackByRecordId">
+              <td>
+                <div class="cell">{{record.idKey || '-'}}</div>
+              </td>
+              <td>
+                <div class="cell">
+                  <span [class]="getStatusClass(record.recordStatus || '')">
+                    {{getStatusLabel(record.recordStatus || '')}}
+                  </span>
+                </div>
+              </td>
+              <td>
+                <div class="cell">{{record.eventDate | date:'short' || '-'}}</div>
+              </td>
+              <td>
+                <div class="cell">{{record.quantity || '-'}}</div>
+              </td>
+              <td>
+                <div class="cell">
+                  <a *ngIf="record.orderId" (click)="viewOrder(record.orderId)">
+                    {{record.orderId}}
+                  </a>
+                  <span *ngIf="!record.orderId">-</span>
+                </div>
+              </td>
+              <td>
+                <div class="cell">{{record.description || '-'}}</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="no-data" *ngIf="records.length === 0 && !loading">
+          <p>No records found for this process.</p>
+          <button (click)="backToProcess()">Back to Process</button>
+        </div>
+      </div>
+
+      <div class="pager-box" *ngIf="records.length > 0">
+        <div class="row">
+          <div class="results">
+            Showing {{((currentPage - 1) * pageSize) + 1}} to {{Math.min(currentPage * pageSize, totalCount)}} of {{totalCount}} records
+          </div>
+          <div class="pager">
+            <button (click)="previousPage()" [disabled]="currentPage <= 1">Previous</button>
+            <span>Page {{currentPage}} of {{totalPages}}</span>
+            <button (click)="nextPage()" [disabled]="currentPage >= totalPages">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-box">
+      <div class="row">
+        <button class="submit" (click)="backToProcess()">Back to Process</button>
+      </div>
+    </div>
+  </div>
+</div>

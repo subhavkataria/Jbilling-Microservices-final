@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: mediation-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/jbilling_test
+    username: ${DB_USERNAME:jbilling}
+    password: ${DB_PASSWORD:jbilling}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+server:
+  port: 8082
+
+eureka:
+  client:
+    enabled: false
+
+# AWS Configuration
+aws:
+  enabled: true
+  region: ${AWS_REGION:us-east-1}
+  s3:
+    bucket-name: ${S3_CDR_BUCKET:jbilling-mediation-cdr}
+    archive-bucket-name: ${S3_ARCHIVE_BUCKET:jbilling-mediation-archive}
+  sqs:
+    queue-url: ${SQS_QUEUE_URL}
+  cloudwatch:
+    namespace: JBilling/Mediation
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    export:
+      cloudwatch:
+        enabled: true
+        namespace: JBilling/Mediation
+        step: 1m
+
+logging:
+  level:
+    com.jbilling: INFO
+    software.amazon.awssdk: WARN

@@ -1,0 +1,710 @@
+/* Legacy jBilling mediation list styles */
+#main {
+  overflow: hidden;
+  height: auto;
+  padding: 9px 30px 54px;
+  background: #f0f0f0;
+  min-height: calc(100vh - 100px);
+}
+
+.columns-holder {
+  overflow: hidden;
+  height: auto;
+  display: flex;
+  gap: 10px;
+  min-height: 600px;
+}
+
+.columns-holder .column {
+  flex: 1;
+  position: relative;
+  min-height: 400px;
+}
+
+.columns-holder .column:first-child {
+  flex: 0 0 250px;
+  max-width: 250px;
+}
+
+/* Nested columns for process list and details */
+.column > .columns-holder {
+  gap: 10px;
+}
+
+/* 50-50 split for process list and details */
+.column > .columns-holder > .column {
+  flex: 1;
+  max-width: none;
+}
+
+.column .column-hold {
+  border-radius: 3px;
+  padding: 0;
+  height: 100%;
+}
+
+/* Filters - matching legacy jBilling exactly */
+#filters {
+  -webkit-box-shadow: rgba(0, 0, 0, 0.25) 0 0px 6px 0px inset;
+  -moz-box-shadow: rgba(0, 0, 0, 0.25) 0 0px 6px 0px inset;
+  box-shadow: rgba(0, 0, 0, 0.25) 0 0px 6px 0px inset;
+  background-color: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  border-width: 0 1px 1px 1px;
+  border-radius: 3px;
+}
+
+.accordion {
+  margin: -10px 0 0;
+  padding: 0;
+  list-style: none;
+  border: solid #e0e0e0;
+  border-width: 0 1px;
+}
+
+.accordion li {
+  vertical-align: top;
+  height: auto;
+  overflow: hidden;
+  border-bottom: 1px solid #bbbbbb;
+}
+
+.accordion li span.title {
+  float: left;
+  line-height: 30px;
+  padding: 0 0 0 8px;
+  color: #383838;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  width: calc(100% - 30px);
+}
+
+.accordion li span.title:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.accordion li a.delete {
+  width: 12px;
+  height: 12px;
+  text-indent: -9999px;
+  overflow: hidden;
+  background: #dc3545;
+  border-radius: 2px;
+  float: right;
+  margin: 9px 8px 0 0;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.accordion li a.delete::before,
+.accordion li a.delete::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 2px;
+  background: white;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.accordion li a.delete::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.accordion li a.delete:hover {
+  background: #c82333;
+}
+
+.accordion li .slide {
+  overflow: hidden;
+  width: 100%;
+  max-height: 0;
+  clear: both;
+  padding: 0;
+  transition: max-height 0.3s ease-out;
+}
+
+.accordion li.expanded .slide {
+  max-height: 500px;
+  padding: 8px 4px 0 0;
+  transition: max-height 0.3s ease-in;
+}
+
+.accordion li .slide .input-row {
+  overflow: hidden;
+  height: auto;
+  padding-bottom: 7px;
+}
+
+.accordion li .slide .input-row .input-bg {
+  width: 100%;
+  height: 24px;
+  overflow: hidden;
+  float: none;
+  padding: 1px;
+  margin: 0 0 7px 0;
+}
+
+.accordion li .slide .input-row .select-filter,
+.accordion li .slide .input-row .select-bg {
+  width: 100%;
+  height: 24px;
+  overflow: hidden;
+  float: none;
+  margin: 0 0 7px 0;
+  padding: 1px;
+}
+
+.accordion li .slide .input-row .select-filter select,
+.accordion li .slide .input-row .select-bg select {
+  width: 100%;
+  float: none;
+}
+
+.accordion li .slide .input-bg input {
+  width: 100%;
+  height: 16px;
+  float: none;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  background: white;
+  padding: 3px 5px;
+  color: #383838;
+  box-sizing: border-box;
+}
+
+.accordion li .slide .input-bg input.error {
+  color: red;
+}
+
+.accordion li .slide label {
+  display: none;
+}
+
+/* Dropdown for Add Filter */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown .drop {
+  display: block;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  background: white;
+  border: 1px solid #cccccc;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  min-width: 200px;
+  z-index: 1000;
+  margin-bottom: 4px;
+}
+
+.dropdown .drop ul {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+}
+
+.dropdown .drop ul li {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.dropdown .drop ul li a {
+  display: block;
+  padding: 6px 12px;
+  color: #383838;
+  text-decoration: none;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dropdown .drop ul li a:hover {
+  background: #f0f0f0;
+  color: #067ead;
+}
+
+.submit.add {
+  background-color: #5a9a3a;
+  background-image: linear-gradient(to bottom, #6aaa4a 0%, #5a9a3a 100%);
+  border: 1px solid #4a8a2a;
+}
+
+.submit.add:hover {
+  background-color: #6aaa4a;
+  background-image: linear-gradient(to bottom, #7aba5a 0%, #6aaa4a 100%);
+}
+
+.btn-hold {
+  overflow: hidden;
+  padding: 8px;
+  height: auto;
+  margin: 0;
+  background: #f7f7f7;
+  border-top: 1px solid #e0e0e0;
+}
+
+.submit.apply {
+  background-color: #5a9a3a;
+  background-image: linear-gradient(to bottom, #6aaa4a 0%, #5a9a3a 100%);
+  border: 1px solid #4a8a2a;
+}
+
+.submit.apply:hover {
+  background-color: #6aaa4a;
+  background-image: linear-gradient(to bottom, #7aba5a 0%, #6aaa4a 100%);
+}
+
+.submit.cancel {
+  background-color: #999999;
+  background-image: linear-gradient(to bottom, #aaaaaa 0%, #999999 100%);
+  border: 1px solid #888888;
+}
+
+.submit.cancel:hover {
+  background-color: #aaaaaa;
+  background-image: linear-gradient(to bottom, #bbbbbb 0%, #aaaaaa 100%);
+}
+
+/* Headings - matching legacy jBilling exactly */
+.heading {
+  background-color: #C6CFFF;
+  background-image: linear-gradient(to bottom, #C6CFFF 0%, #C6CFFF 3%, #C6CFFF 100%);
+  border-radius: 3px 3px 0 0;
+  border: 1px solid #067ead;
+  text-shadow: rgba(255, 255, 255, 0.4) 0 1px 0;
+  color: #067ead;
+  height: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0 9px 0 10px;
+  line-height: 30px;
+}
+
+.heading strong {
+  line-height: 30px;
+}
+
+/* Tables - matching legacy jBilling exactly */
+.table-box {
+  margin: 0 auto;
+}
+
+.table-box table {
+  border-radius: 3px;
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 1px 6px 0px inset;
+  border-radius: 3px 3px 0 0;
+  width: 100%;
+  margin: 0;
+  border-spacing: 0px;
+  padding: 0px;
+  border-collapse: separate;
+  background: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  border-width: 0 1px 1px 1px;
+  position: relative;
+  table-layout: fixed;
+}
+
+.table-box th {
+  background-color: #C6CFFF;
+  background-image: linear-gradient(to bottom, #C6CFFF 0%, #C6CFFF 3%, #C6CFFF 100%);
+  position: relative;
+  border: 1px solid #067ead;
+  border-radius: 0;
+  border-width: 1px 0 1px;
+  text-align: left;
+  text-shadow: rgba(255, 255, 255, 0.4) 0 1px 0;
+  color: #067ead;
+  height: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-box tbody tr {
+  border: 5px solid transparent;
+  vertical-align: middle;
+  width: 100%;
+  height: 40px;
+}
+
+.table-box tbody tr.active {
+  background-color: #E7EDFF;
+}
+
+.table-box tbody tr:hover td {
+  background: #E7EDFF;
+}
+
+.table-box tbody td {
+  box-sizing: border-box;
+  background-color: white;
+  border-top: 1px solid #dbdbdb;
+  border-bottom: 2px solid #dbdbdb;
+  height: 40px;
+  vertical-align: middle;
+  padding: 2px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-box tbody td:first-child {
+  padding: 2px 8px 2px 15px;
+}
+
+.table-box tbody td:last-child {
+  padding: 2px 15px 2px 8px;
+}
+
+.table-box tbody td a {
+  color: #343434;
+  text-decoration: none;
+}
+
+.table-box tbody td a.cell {
+  font-size: 11px;
+  font-weight: bold;
+  overflow: hidden;
+  height: 24px;
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 24px;
+}
+
+.table-box tbody td a.double {
+  height: 36px;
+  padding-top: 2px;
+  line-height: 16px;
+}
+
+.table-box tbody td a.double strong {
+  font-size: 12px;
+  font-weight: bold;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 18px;
+}
+
+.table-box tbody td a.double em {
+  color: #bfbfbf;
+  font-style: normal;
+  font-size: 10px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 16px;
+}
+
+/* Column widths */
+.large2 { width: 20%; }
+.small2 { width: 20%; }
+.small { width: 20%; }
+
+/* Pagination - matching legacy jBilling */
+.pager-box {
+  overflow: hidden;
+  height: 1%;
+  padding: 10px;
+  background: #f7f7f7;
+  border-top: 1px solid #e0e0e0;
+}
+
+.pager-box .row {
+  clear: both;
+  overflow: auto;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pager-box .row:last-child {
+  margin-bottom: 0;
+}
+
+.pager-box .results {
+  float: left;
+  text-align: left;
+  font-size: 11px;
+  color: #666;
+}
+
+.pager-box span {
+  display: inline-block;
+  margin: 0 3px;
+  font-weight: bold;
+  color: #333;
+}
+
+.pager-box button {
+  background-color: #6471B5;
+  background-image: linear-gradient(to bottom, #7a85c4 0%, #6471B5 100%);
+  border-radius: 2px;
+  box-shadow: rgba(255, 255, 255, 0.3) 0 1px 0 inset;
+  text-shadow: rgba(0, 0, 0, 0.4) 0 -1px 0;
+  border: 1px solid #4a5a9e;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 11px;
+  line-height: 24px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  padding: 0 12px;
+  margin: 0 3px;
+}
+
+.pager-box button:hover:not(:disabled) {
+  background-color: #7a85c4;
+  background-image: linear-gradient(to bottom, #8a95d4 0%, #7a85c4 100%);
+}
+
+.pager-box button:disabled {
+  background-color: #999999;
+  background-image: linear-gradient(to bottom, #aaaaaa 0%, #999999 100%);
+  border: 1px solid #888888;
+  cursor: not-allowed;
+}
+
+/* Buttons - matching legacy jBilling */
+.btn-box {
+  overflow: hidden;
+  padding: 8px;
+  height: auto;
+  margin: 0;
+  background: #f7f7f7;
+  border-top: 1px solid #e0e0e0;
+}
+
+.submit {
+  background-color: #6471B5;
+  background-image: linear-gradient(to bottom, #7a85c4 0%, #6471B5 100%);
+  border-radius: 2px;
+  box-shadow: rgba(255, 255, 255, 0.3) 0 1px 0 inset;
+  text-shadow: rgba(0, 0, 0, 0.4) 0 -1px 0;
+  border: 1px solid #4a5a9e;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 11px;
+  line-height: 24px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  padding: 0 12px;
+  text-decoration: none;
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+}
+
+.submit:hover {
+  background-color: #7a85c4;
+  background-image: linear-gradient(to bottom, #8a95d4 0%, #7a85c4 100%);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.submit.add {
+  background-color: #5a9a3a;
+  background-image: linear-gradient(to bottom, #6aaa4a 0%, #5a9a3a 100%);
+  border: 1px solid #4a8a2a;
+}
+
+.submit.add:hover {
+  background-color: #6aaa4a;
+  background-image: linear-gradient(to bottom, #7aba5a 0%, #6aaa4a 100%);
+}
+
+/* Data Table for Process Details */
+.dataTable {
+  margin: 6px 0 10px;
+  padding: 0;
+  overflow: hidden;
+  line-height: 20px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dataTable td {
+  color: #bfbfbf;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 11px;
+}
+
+.dataTable td:first-child {
+  font-weight: bold;
+  width: 40%;
+  background-color: #f9f9f9;
+}
+
+.dataTable td.value {
+  color: #858585;
+  margin: 0;
+  padding: 8px 10px;
+  font-weight: bold;
+  word-break: break-word;
+}
+
+.dataTable td.value.error-count {
+  color: #d9534f;
+  font-weight: bold;
+}
+
+/* Box styling */
+.box {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  overflow: hidden;
+  background: white;
+}
+
+/* Messages */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  font-style: italic;
+}
+
+.msg-box.error {
+  background: #f8dec7;
+  border: 1px solid #e9a66b;
+  padding: 20px;
+  border-radius: 4px;
+  margin: 20px;
+}
+
+.no-data {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.placeholder-message {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.placeholder-message p {
+  color: #999;
+  font-size: 13px;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Form styling for Process Run section */
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  font-weight: bold;
+  font-size: 12px;
+  color: #067ead;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  padding: 0;
+}
+
+.form-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-weight: bold;
+  font-size: 11px;
+  color: #383838;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  background: white;
+  color: #383838;
+  font-size: 12px;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+  font-size: 11px;
+  color: #383838;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.help-text {
+  color: #666;
+  font-style: italic;
+  font-size: 11px;
+  margin-top: 15px;
+  line-height: 1.4;
+}
+
+.sub-box {
+  padding: 20px;
+  background: white;
+  margin: 10px;
+  border-radius: 3px;
+}
+
+.submit.disabled {
+  background-color: #999999;
+  background-image: linear-gradient(to bottom, #aaaaaa 0%, #999999 100%);
+  border: 1px solid #888888;
+  cursor: not-allowed;
+  opacity: 0.6;
+}

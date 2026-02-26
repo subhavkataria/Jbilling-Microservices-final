@@ -1,0 +1,27 @@
+<div class="product-list">
+  <div class="language-selector">
+    <button (click)="changeLanguage(1)">English</button>
+    <button (click)="changeLanguage(2)">Español</button>
+    <button (click)="changeLanguage(3)">Français</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Code</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products" [class.deleted]="product.deleted">
+        <td>
+          <strong>{{ (product.id | translate) | async }}</strong>
+          <em>ID: {{ product.id }}</em>
+        </td>
+        <td>{{ product.internalNumber }}</td>
+        <td>{{ product.price | currency }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

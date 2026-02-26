@@ -1,0 +1,453 @@
+<div class="form-hold">
+  <!-- Left Filter Panel -->
+  <div id="left-column">
+    <div id="filters">
+      <div class="heading">
+        <strong>FILTER BY</strong>
+      </div>
+
+      <ul class="accordion">
+        <li *ngFor="let filter of activeFilters" [class.expanded]="filter.expanded">
+          <div class="filter-header">
+            <span class="title" (click)="toggleFilter(filter)">{{filter.label}}</span>
+            <a class="delete" (click)="removeFilter(filter.name); $event.stopPropagation()">×</a>
+          </div>
+          <div class="filter-content">
+            <fieldset>
+              <!-- Text Input Filters -->
+              <div class="input-row" *ngIf="filter.type === 'text'">
+                <div class="input-bg">
+                  <input type="text" [(ngModel)]="filterValues[filter.name]" [name]="filter.name" maxlength="50" (ngModelChange)="onFilterChange()">
+                </div>
+                <label *ngIf="filter.showLabel">{{filter.labelText}}</label>
+              </div>
+              
+              <!-- Range Filters -->
+              <ng-container *ngIf="filter.type === 'range'">
+                <div class="input-row">
+                  <div class="input-bg">
+                    <input type="text" [(ngModel)]="filterValues[filter.name + 'From']" [name]="filter.name + 'From'" maxlength="50" (ngModelChange)="onFilterChange()">
+                  </div>
+                  <label>{{filter.labelText}}</label>
+                </div>
+                <div class="input-row">
+                  <div class="input-bg">
+                    <input type="text" [(ngModel)]="filterValues[filter.name + 'To']" [name]="filter.name + 'To'" maxlength="50" (ngModelChange)="onFilterChange()">
+                  </div>
+                  <label>{{filter.labelText2}}</label>
+                </div>
+              </ng-container>
+              
+              <!-- Select Filters -->
+              <div class="input-row" *ngIf="filter.type === 'select'">
+                <div class="select-bg">
+                  <select [(ngModel)]="filterValues[filter.name]" [name]="filter.name" (ngModelChange)="onFilterChange()">
+                    <option value="">{{filter.placeholder}}</option>
+                    <option *ngFor="let opt of filter.options" [value]="opt.value">{{opt.label}}</option>
+                  </select>
+                </div>
+                <label>{{filter.labelText}}</label>
+              </div>
+              
+              <!-- Custom Field Filter -->
+              <ng-container *ngIf="filter.type === 'customField'">
+                <div class="input-row">
+                  <div class="select-bg">
+                    <select [(ngModel)]="filterValues.customFieldId" name="customFieldId" (ngModelChange)="onFilterChange()">
+                      <option value="">Select Field...</option>
+                      <option *ngFor="let field of availableMetaFields" [value]="field.id">{{field.name}}</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="input-row">
+                  <div class="input-bg">
+                    <input type="text" [(ngModel)]="filterValues.customFieldValue" name="customFieldValue" maxlength="50" (ngModelChange)="onFilterChange()">
+                  </div>
+                  <label>Value</label>
+                </div>
+              </ng-container>
+            </fieldset>
+          </div>
+        </li>
+      </ul>
+
+      <div class="btn-hold">
+        <a class="submit apply" (click)="applyFilters()">
+          <span>APPLY FILTERS</span>
+        </a>
+        
+        <div class="dropdown" [class.open]="showAddFiltersDropdown" *ngIf="availableFiltersToAdd.length > 0">
+          <a class="submit add" (click)="toggleAddFiltersDropdown()">
+            <span>ADD FILTERS</span>
+          </a>
+          <div class="drop">
+            <ul>
+              <li *ngFor="let filter of availableFiltersToAdd">
+                <a (click)="addFilter(filter.name)">{{filter.label}}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="row">
+          <a class="submit2 save" (click)="saveFilters()">
+            <span>SAVE</span>
+          </a>
+          
+          <a class="submit2 load" (click)="loadFilters()">
+            <span>LOAD</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Recent Items -->
+    <div class="menu-items">
+      <div class="heading">
+        <strong>RECENT ITEMS</strong>
+      </div>
+      <div class="list">
+        <ul>
+          <li *ngFor="let item of recentItems">
+            <a (click)="selectProduct(item.id)" style="cursor: pointer;">
+              {{item.name}}
+            </a>
+          </li>
+          <li *ngIf="recentItems.length === 0">
+            <span style="color: #999; font-size: 11px;">No recent items</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="columns-holder">
+    <div id="viewport">
+      <!-- Category List Panel (Middle) -->
+      <div class="column panel" *ngIf="showCategoryView">
+        <div id="column1" class="column-hold">
+          <div class="table-box">
+            <div class="table-scroll">
+              <table cellspacing="0" cellpadding="0">
+                <thead>
+                  <tr>
+                    <th>PRODUCT CATEGORY</th>
+                    <th class="medium">AVAILABLE TO</th>
+                    <th class="medium">TYPE</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let category of categories" 
+                      [class.active]="selectedCategory?.id === category.id"
+                      (click)="selectCategory(category)">
+                    <td>
+                      <a class="cell double">
+                        <strong>{{category.description}}</strong>
+                        <em>ID: {{category.id}}</em>
+                      </a>
+                    </td>
+                    <td class="medium">
+                      <a class="cell">
+                        <span>{{category.global ? 'Global' : 'Prancing Pony'}}</span>
+                      </a>
+                    </td>
+                    <td class="medium">
+                      <a class="cell">
+                        <span>Items</span>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="pager-box">
+            <div class="row left">
+              <span class="show-label">Show:</span>
+              <a class="page-size-link active">10</a>
+              <a class="page-size-link">20</a>
+              <a class="page-size-link">50</a>
+            </div>
+          </div>
+          <div class="btn-box">
+            <a class="submit add">
+              <span>+ ADD CATEGORY</span>
+            </a>
+            <a class="submit show" (click)="backToProducts()">
+              <span>☰ SHOW ALL</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products by Category Panel (Right) -->
+      <div class="column panel" *ngIf="showCategoryView && selectedCategory">
+        <div id="column2" class="column-hold">
+          <div class="table-box">
+            <div class="table-scroll">
+              <table cellspacing="0" cellpadding="0">
+                <thead>
+                  <tr>
+                    <th>PRODUCT NAME</th>
+                    <th class="medium">AVAILABLE TO</th>
+                    <th class="medium">PRODUCT NUMBER</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let product of paginatedProducts" 
+                      [class.active]="selectedProduct?.id === product.id"
+                      (click)="selectProduct(product.id!)">
+                    <td>
+                      <a class="cell double">
+                        <strong>{{getProductName(product)}}</strong>
+                        <em>ID: {{product.id}}</em>
+                      </a>
+                    </td>
+                    <td class="medium">
+                      <a class="cell">
+                        <span>{{getAvailabilityText(product)}}</span>
+                      </a>
+                    </td>
+                    <td class="medium">
+                      <a class="cell">
+                        <span>{{product.internalNumber}}</span>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="pager-box">
+            <div class="row left">
+              <span class="show-label">Show:</span>
+              <a class="page-size-link" [class.active]="productPageSize === 10" (click)="changeProductPageSize(10)">10</a>
+              <a class="page-size-link" [class.active]="productPageSize === 20" (click)="changeProductPageSize(20)">20</a>
+              <a class="page-size-link" [class.active]="productPageSize === 50" (click)="changeProductPageSize(50)">50</a>
+              <a class="download-link" (click)="downloadCSV()">Download CSV</a>
+            </div>
+          </div>
+          <div class="btn-box">
+            
+            <a class="submit show" (click)="showAllProducts()">
+              <span>☰ SHOW ALL</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products List Panel (Middle) - Normal View -->
+      <div class="column panel" *ngIf="!showCategoryView">
+        <div id="column1" class="column-hold">
+          <div class="table-box">
+            <div class="table-scroll">
+              <table cellspacing="0" cellpadding="0">
+                <thead>
+                  <tr>
+                    <th (click)="sortBy('description')" style="cursor: pointer;">PRODUCT NAME {{getSortIcon('description')}}</th>
+                    <th class="medium" (click)="sortBy('availableTo')" style="cursor: pointer;">AVAILABLE TO {{getSortIcon('availableTo')}}</th>
+                    <th class="medium" (click)="sortBy('internalNumber')" style="cursor: pointer;">PRODUCT NUMBER {{getSortIcon('internalNumber')}}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let product of paginatedProducts" 
+                      [class.active]="selectedProduct?.id === product.id"
+                      (click)="selectProduct(product.id!)">
+                    <td>
+                      <a class="cell double">
+                        <strong>{{getProductName(product)}}</strong>
+                        <em>ID: {{product.id}}</em>
+                      </a>
+                    </td>
+                    <td class="medium">
+                      <a class="cell">
+                        <span>{{getAvailabilityText(product)}}</span>
+                      </a>
+                    </td>
+                    <td class="medium">
+                      <a class="cell">
+                        <span>{{product.internalNumber}}</span>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Product Pagination -->
+          <div class="pager-box">
+            <div class="row left">
+              <span class="show-label">Show:</span>
+              <a class="page-size-link" [class.active]="productPageSize === 10" (click)="changeProductPageSize(10)">10</a>
+              <a class="page-size-link" [class.active]="productPageSize === 20" (click)="changeProductPageSize(20)">20</a>
+              <a class="page-size-link" [class.active]="productPageSize === 50" (click)="changeProductPageSize(50)">50</a>
+              <a class="download-link" (click)="downloadCSV()">Download CSV</a>
+            </div>
+            <div class="row pagination-row">
+              <a class="page-link" [class.disabled]="productPage === 0" (click)="productPage > 0 && onPageChange(productPage - 1)">Previous</a>
+              <a class="page-link" *ngFor="let p of getPageNumbers()" 
+                 [class.active]="p === productPage + 1" 
+                 (click)="onPageChange(p - 1)">{{p}}</a>
+              <a class="page-link" [class.disabled]="productPage >= productTotalPages - 1" (click)="productPage < productTotalPages - 1 && onPageChange(productPage + 1)">Next</a>
+            </div>
+          </div>
+          
+          <div class="btn-box">
+            
+            <a class="submit show" (click)="showAllProducts()">
+              <span>☰ SHOW ALL</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Details Panel (Right) -->
+      <div class="column panel" *ngIf="selectedProduct && !showCategoryView">
+        <div id="column2" class="column-hold">
+          <div class="heading">
+            <strong>
+              {{selectedProduct.internalNumber}}
+              <span *ngIf="selectedProduct.deleted" style="color: #ff0000;">(Deleted)</span>
+            </strong>
+          </div>
+          
+          <div class="box">
+            <div class="sub-box">
+              <!-- Product Info -->
+              <table class="dataTable" cellspacing="0" cellpadding="0">
+                <tbody>
+                  <tr>
+                    <td>Product ID</td>
+                    <td class="value">{{selectedProduct.id}}</td>
+                  </tr>
+                  <tr>
+                    <td>Internal Number</td>
+                    <td class="value">{{selectedProduct.internalNumber}}</td>
+                  </tr>
+                  <tr>
+                    <td>GL Code</td>
+                    <td class="value">{{selectedProduct.glCode}}</td>
+                  </tr>
+                  <tr>
+                    <td>Asset Management Enabled</td>
+                    <td class="value">{{selectedProduct.assetManagementEnabled ? 'Yes' : 'No'}}</td>
+                  </tr>
+                  <tr>
+                    <td>Availability Start Date</td>
+                    <td class="value">{{selectedProduct.activeSince || 'N/A'}}</td>
+                  </tr>
+                  <tr>
+                    <td>Availability End Date</td>
+                    <td class="value">{{selectedProduct.activeUntil || 'N/A'}}</td>
+                  </tr>
+                  <tr>
+                    <td>Price</td>
+                    <td class="value">{{selectedProductPrices[0]?.price || 'N/A'}}</td>
+                  </tr>
+                  <tr>
+                    <td>Global</td>
+                    <td class="value">{{selectedProduct.global ? 'Yes' : 'No'}}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Flags & Meta Fields -->
+              <table class="dataTable" cellspacing="0" cellpadding="0">
+                <tbody>
+                  <tr>
+                    <td><em>Decimal</em></td>
+                    <td class="value"><em>{{selectedProduct.hasDecimals ? 'Yes' : 'No'}}</em></td>
+                  </tr>
+                  <tr>
+                    <td><em>Percentage</em></td>
+                    <td class="value"><em>{{selectedProduct.percentage ? 'Yes' : 'No'}}</em></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Description -->
+              <p class="description">
+                {{selectedProduct.description || selectedProduct.internalNumber}}
+              </p>
+
+              <!-- Categories Section -->
+              <div class="box-cards box-cards-open">
+                <div class="box-cards-title">
+                  <span>CATEGORIES</span>
+                </div>
+                <div class="box-card-hold">
+                  <div class="content">
+                    <ul class="cloud">
+                      <li *ngFor="let cat of selectedProductCategories">
+                        <a (click)="navigateToCategory(cat.id)" style="cursor: pointer;">
+                          {{cat.description}}{{cat.allowAssetManagement ? '*' : ''}}
+                        </a>
+                      </li>
+                    </ul>
+                    <p *ngIf="selectedProductCategories.length === 0" style="color: #999; font-style: italic;">No categories assigned</p>
+                  </div>
+                  <div><span class="normal">* Categories with asset management</span></div>
+                </div>
+              </div>
+
+              <!-- Order Meta Fields Section -->
+              <div class="box-cards box-cards-open">
+                <div class="box-cards-title">
+                  <span>ORDER META FIELDS</span>
+                </div>
+                <div class="box-card-hold">
+                  <div class="content">
+                    <p style="color: #999; font-style: italic;">No order meta fields</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dependencies Section -->
+              <div class="box-cards box-cards-open">
+                <div class="box-cards-title">
+                  <span>DEPENDENCIES</span>
+                </div>
+                <div class="box-card-hold">
+                  <div class="content">
+                    <table class="dataTable" cellspacing="0" cellpadding="0" *ngIf="selectedProductDependencies.length > 0">
+                      <thead>
+                        <tr>
+                          <th>Type</th>
+                          <th>Min</th>
+                          <th>Max</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let dep of selectedProductDependencies">
+                          <td>{{dep.type}}</td>
+                          <td>{{dep.minimum}}</td>
+                          <td>{{dep.maximum}}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <p *ngIf="selectedProductDependencies.length === 0" style="color: #999; font-style: italic;">No dependencies</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Action Buttons -->
+          <div class="btn-box">
+            <a class="submit copy" (click)="copyProduct(selectedProduct.id!)">
+              <span>📋 COPY PRODUCT</span>
+            </a>
+            <a class="submit edit" (click)="editProduct(selectedProduct.id!)">
+              <span>🔍 EDIT</span>
+            </a>
+            <a class="submit delete" (click)="deleteProduct(selectedProduct.id!)">
+              <span>✕ DELETE</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: translation-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/jbilling_test
+    username: jbilling
+    password: jbilling
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000
+
+server:
+  port: 8086
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.jbilling.translation: INFO

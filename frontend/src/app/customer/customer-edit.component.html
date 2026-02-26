@@ -1,0 +1,103 @@
+<div class="container">
+  <div class="heading">
+    <strong>{{ isEdit ? 'Edit Customer' : 'New Customer' }}</strong>
+  </div>
+
+  <div *ngIf="error" class="msg-box error">{{ error }}</div>
+
+  <div class="box">
+    <div class="sub-box">
+      <form (ngSubmit)="save()">
+        <fieldset>
+          <legend>User Information</legend>
+          <div class="form-columns">
+            <div class="column">
+              <label>Username *</label>
+              <input type="text" [(ngModel)]="customer.username" name="username" required [disabled]="isEdit">
+              
+              <label *ngIf="!isEdit">Password *</label>
+              <input *ngIf="!isEdit" type="password" [(ngModel)]="customer.password" name="password" required>
+              
+              <label>Email *</label>
+              <input type="email" [(ngModel)]="customer.email" name="email" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Contact Information</legend>
+          <div class="form-columns">
+            <div class="column">
+              <label>First Name</label>
+              <input type="text" [(ngModel)]="customer.firstName" name="firstName">
+              
+              <label>Last Name</label>
+              <input type="text" [(ngModel)]="customer.lastName" name="lastName">
+              
+              <label>Organization</label>
+              <input type="text" [(ngModel)]="customer.organizationName" name="organizationName">
+              
+              <label>Phone</label>
+              <input type="text" [(ngModel)]="customer.phoneNumber" name="phoneNumber">
+            </div>
+            
+            <div class="column">
+              <label>Address</label>
+              <input type="text" [(ngModel)]="customer.address1" name="address1">
+              
+              <label>City</label>
+              <input type="text" [(ngModel)]="customer.city" name="city">
+              
+              <label>State/Province</label>
+              <input type="text" [(ngModel)]="customer.stateProvince" name="stateProvince">
+              
+              <label>Postal Code</label>
+              <input type="text" [(ngModel)]="customer.postalCode" name="postalCode">
+              
+              <label>Country Code</label>
+              <input type="text" [(ngModel)]="customer.countryCode" name="countryCode" maxlength="2">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Account Settings</legend>
+          <div class="form-columns">
+            <div class="column">
+              <label>Credit Limit</label>
+              <input type="number" [(ngModel)]="customer.creditLimit" name="creditLimit" step="0.01">
+              
+              <label>Auto Recharge Amount</label>
+              <input type="number" [(ngModel)]="customer.autoRecharge" name="autoRecharge" step="0.01">
+              
+              <label>Recharge Threshold</label>
+              <input type="number" [(ngModel)]="customer.rechargeThreshold" name="rechargeThreshold" step="0.01">
+              
+              <label>Monthly Limit</label>
+              <input type="number" [(ngModel)]="customer.monthlyLimit" name="monthlyLimit" step="0.01">
+            </div>
+            
+            <div class="column">
+              <label>Parent Customer ID</label>
+              <input type="number" [(ngModel)]="customer.parentId" name="parentId">
+              
+              <label>Partner ID</label>
+              <input type="number" [(ngModel)]="customer.partnerId" name="partnerId">
+              
+              <label>Account Type ID</label>
+              <input type="number" [(ngModel)]="customer.accountTypeId" name="accountTypeId">
+              
+              <label>Invoice Design</label>
+              <input type="text" [(ngModel)]="customer.invoiceDesign" name="invoiceDesign">
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="btn-box">
+          <a class="submit save" (click)="save()"><span>{{ isEdit ? 'Update' : 'Create' }}</span></a>
+          <a class="submit cancel" (click)="cancel()"><span>Cancel</span></a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

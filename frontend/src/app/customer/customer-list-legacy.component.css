@@ -1,0 +1,424 @@
+/* jBilling Legacy Style CSS */
+
+/* Main Layout */
+#main {
+  overflow: hidden;
+  height: 1%;
+  padding: 9px 30px 54px;
+}
+
+.columns-holder {
+  overflow: hidden;
+  height: 1%;
+}
+
+.columns-holder .column {
+  width: 50%;
+  float: left;
+  position: relative;
+}
+
+.column .column-hold {
+  border-radius: 3px;
+  padding-left: 10px;
+}
+
+/* Headings */
+.heading {
+  background-color: #C6CFFF;
+  background-image: linear-gradient(top, #C6CFFF 0%, #C6CFFF 3%, #C6CFFF 100%);
+  border-radius: 3px 3px 0 0;
+  border: 1px solid #067ead;
+  text-shadow: rgba(255, 255, 255, 0.4) 0 1px 0;
+  color: #067ead;
+  height: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0 9px 0 10px;
+  line-height: 30px;
+}
+
+.heading strong {
+  line-height: 30px;
+}
+
+/* Filters */
+#filters {
+  box-shadow: rgba(0, 0, 0, 0.25) 0 0px 6px 0px inset;
+  background-color: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  border-width: 0 1px 1px 1px;
+  border-radius: 3px;
+}
+
+.accordion {
+  margin: -10px 0 0;
+  padding: 0;
+  list-style: none;
+  border: solid #e0e0e0;
+  border-width: 0 1px;
+}
+
+.accordion li {
+  vertical-align: top;
+  height: 1%;
+  overflow: hidden;
+  border-bottom: 1px solid #bbbbbb;
+}
+
+.accordion li span.title {
+  float: left;
+  line-height: 30px;
+  padding: 0 0 0 8px;
+  color: #383838;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.accordion li .slide {
+  overflow: hidden;
+  width: 148px;
+  clear: both;
+  padding: 0px 4px 0 0;
+}
+
+.accordion li .slide .input-row {
+  overflow: hidden;
+  height: 1%;
+  padding-bottom: 7px;
+}
+
+.accordion li .slide .input-row .input-bg {
+  width: 91px;
+  height: 24px;
+  overflow: hidden;
+  float: right;
+  padding: 1px;
+  margin-right: 10px;
+}
+
+.accordion li .slide .input-row .select-bg {
+  width: 90px;
+  height: 24px;
+  overflow: hidden;
+  float: right;
+  margin-right: 10px;
+  padding: 1px;
+}
+
+.accordion li .slide .input-bg input {
+  width: 85px;
+  height: 16px;
+  float: left;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  background: white;
+  padding: 3px 0 3px 5px;
+  color: #383838;
+}
+
+.accordion li .slide .select-bg select {
+  width: 75px;
+  float: right;
+}
+
+.accordion li .slide label {
+  float: right;
+  line-height: 26px;
+  width: 37px;
+  font-size: 12px;
+}
+
+/* Buttons */
+.btn-hold {
+  overflow: hidden;
+  padding: 10px 6px;
+  height: 1%;
+  margin-bottom: 10px;
+}
+
+.submit {
+  background-color: #6471B5;
+  background-image: linear-gradient(top, #6471B5 0%, #6471B5 100%);
+  border-radius: 2px;
+  box-shadow: #a7ceaa 0 1px 0 inset;
+  text-shadow: rgba(0, 0, 0, 0.4) 0 -1px 0;
+  border: 1px solid #35642b;
+  color: #f8f8f8;
+  font-weight: bold;
+  font-size: 11px;
+  line-height: 26px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  width: 133px;
+  position: relative;
+  float: left;
+  cursor: pointer;
+  padding: 0 5px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.submit:hover {
+  color: #000000;
+  text-decoration: none;
+}
+
+.submit span {
+  padding-left: 14px;
+  overflow: hidden;
+}
+
+/* Tables */
+.table-box {
+  margin: 0 auto;
+}
+
+.table-box table {
+  border-radius: 3px;
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 1px 6px 0px inset;
+  border-radius: 3px 3px 0 0;
+  width: 100%;
+  margin: 0;
+  border-spacing: 0px;
+  padding: 0px;
+  border-collapse: separate;
+  background: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  border-width: 0 1px 1px 1px;
+  position: relative;
+}
+
+.table-box th {
+  background-color: #C6CFFF;
+  background-image: linear-gradient(top, #C6CFFF 0%, #C6CFFF 3%, #C6CFFF 100%);
+  position: relative;
+  border: 1px solid #067ead;
+  border-radius: 0;
+  border-width: 1px 0 1px;
+  text-align: left;
+  text-shadow: rgba(255, 255, 255, 0.4) 0 1px 0;
+  color: #067ead;
+  height: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 3px 0 3px 15px;
+}
+
+.table-box tbody tr {
+  border: 5px solid transparent;
+  vertical-align: middle;
+  width: 100%;
+  height: 30px;
+}
+
+.table-box tbody tr.active {
+  background-color: #E7EDFF;
+}
+
+.table-box tbody tr:hover td {
+  background: #E7EDFF;
+}
+
+.table-box tbody td {
+  box-sizing: border-box;
+  background-color: white;
+  border-top: 1px solid #dbdbdb;
+  border-bottom: 2px solid #dbdbdb;
+  height: 52px;
+  vertical-align: middle;
+  padding: 3px 0;
+}
+
+.table-box tbody td:first-child {
+  padding: 3px 0 3px 15px;
+}
+
+.table-box tbody td:last-child {
+  padding: 3px 15px 3px 0;
+}
+
+.table-box tbody td a {
+  color: #343434;
+  text-decoration: none;
+}
+
+.table-box tbody td a.cell {
+  font-size: 12px;
+  font-weight: bold;
+  overflow: hidden;
+  height: 33px;
+  display: block;
+}
+
+.table-box tbody td a.double {
+  height: 40px;
+  padding-top: 8px;
+}
+
+.table-box tbody td a.double strong {
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.table-box tbody td a.double em {
+  color: #bfbfbf;
+  font-style: normal;
+  display: block;
+}
+
+.table-box tbody td a:hover {
+  text-decoration: none;
+}
+
+/* Column widths */
+.tiny { width: 50px; }
+.tiny2 { width: 70px; }
+.tiny3 { width: 70px; }
+.small { width: 100px; }
+.small2 { width: 100px; }
+.medium { width: 120px; }
+.medium2 { width: 150px; }
+.large { width: 200px; }
+.large2 { width: 230px; }
+
+.center { text-align: center; }
+.left { text-align: left; }
+.right { text-align: right; }
+
+/* Pagination */
+.pager-box {
+  overflow: hidden;
+  height: 1%;
+  padding: 10px;
+}
+
+.pager-box .row {
+  clear: both;
+  overflow: auto;
+  margin-bottom: 8px;
+}
+
+.pager-box .results {
+  float: left;
+  text-align: left;
+}
+
+.pager-box .download {
+  float: right;
+  text-align: right;
+}
+
+.pager-box span {
+  display: inline-block;
+  margin: 0 3px;
+}
+
+.pager-box a {
+  float: none;
+  margin: 0 3px;
+  color: #3993ba;
+  text-decoration: none;
+}
+
+.pager-box a:hover {
+  color: #6471B5;
+}
+
+.pager-box a.disabled {
+  color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Button box */
+.btn-box {
+  overflow: hidden;
+}
+
+.btn-box a {
+  float: none;
+  display: inline-block;
+  margin: 2px 4px;
+  padding: 0 8px;
+}
+
+.btn-box a.submit {
+  width: auto;
+}
+
+/* Messages */
+.msg-box {
+  margin: 0 0 10px 10px;
+  overflow: hidden;
+  height: 1%;
+  padding: 4px 9px;
+  border-radius: 3px;
+}
+
+.msg-box.error {
+  background: #f8dec7;
+  border: 1px solid #e9a66b;
+}
+
+.msg-box.successfully {
+  color: #3c763d !important;
+  background: #dff0d8;
+  border: 1px solid #d6e9c6;
+}
+
+.msg-box.info {
+  color: #31708f !important;
+  background: #d9edf7;
+  border: 1px solid #bce8f1;
+}
+
+/* No data message */
+.no-data {
+  text-align: center;
+  padding: 20px;
+}
+
+.no-data .heading {
+  margin-bottom: 10px;
+}
+
+.no-data .box {
+  background: #ececec;
+  border: 1px solid #bbbbbb;
+  padding: 20px;
+  margin: 10px 0;
+}
+
+.no-data .sub-box {
+  background: white;
+  padding: 10px;
+  border-radius: 3px;
+}
+
+/* Loading */
+.loading {
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+  color: #666;
+}
+
+/* Links */
+a {
+  color: #3993ba;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a:focus, a:hover {
+  color: #6471B5;
+}
+
+a:focus {
+  outline: none;
+}

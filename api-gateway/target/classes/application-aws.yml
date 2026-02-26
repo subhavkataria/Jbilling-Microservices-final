@@ -1,0 +1,41 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: customer-service
+          uri: http://customer-service.jbilling.local:8081
+          predicates:
+            - Path=/api/v1/customers/**,/api/v1/contacts/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: customer-cb
+                fallbackUri: forward:/fallback/customer
+            - name: Retry
+              args:
+                retries: 3
+                statuses: BAD_GATEWAY
+        - id: product-catalog-service
+          uri: http://product-catalog-service.jbilling.local:8082
+          predicates:
+            - Path=/api/v1/products/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: product-cb
+                fallbackUri: forward:/fallback/product
+            - name: Retry
+              args:
+                retries: 3
+                statuses: BAD_GATEWAY
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "*"
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowed-headers: "*"

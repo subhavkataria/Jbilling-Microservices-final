@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: mediation-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/jbilling_test
+    username: jbilling
+    password: jbilling
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+server:
+  port: 8082
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    com.jbilling: DEBUG
+
+# AWS Configuration (optional - only used when aws.enabled=true)
+aws:
+  enabled: false
+  region: us-east-1
+  s3:
+    bucket-name: jbilling-mediation-cdr
+    archive-bucket-name: jbilling-mediation-archive
+  sqs:
+    queue-url: https://sqs.us-east-1.amazonaws.com/123456789012/mediation-processing-queue
+  cloudwatch:
+    namespace: JBilling/Mediation
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    export:
+      cloudwatch:
+        enabled: ${aws.enabled:false}
+        namespace: ${aws.cloudwatch.namespace:JBilling/Mediation}
+        step: 1m

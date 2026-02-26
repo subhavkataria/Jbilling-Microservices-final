@@ -1,0 +1,134 @@
+<div class="form-edit">
+  <div class="heading">
+    <strong>ADD PRODUCT CATEGORY</strong>
+  </div>
+
+  <div class="form-hold">
+    <form #categoryForm="ngForm" (ngSubmit)="saveCategory()">
+      <fieldset>
+        <div class="form-columns">
+          <div class="column">
+            <!-- Category ID -->
+            <div class="row">
+              <label>Category ID</label>
+              <span class="value"><em>New</em></span>
+            </div>
+
+            <!-- Type -->
+            <div class="row">
+              <label>Type</label>
+              <select name="orderLineTypeId" [(ngModel)]="category.orderLineTypeId" class="field">
+                <option *ngFor="let type of types" [value]="type.id">{{ type.description }}</option>
+              </select>
+            </div>
+
+            <!-- Parent Category -->
+            <div class="row">
+              <label>Parent Category</label>
+              <select name="parentItemTypeId" [(ngModel)]="category.parentItemTypeId" class="field">
+                <option [value]="null">--</option>
+                <option *ngFor="let parent of parentCategories" [value]="parent.id">
+                  {{ parent.description }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Global Checkbox -->
+            <div class="row">
+              <label></label>
+              <div class="checkbox-wrapper">
+                <input type="checkbox" 
+                       id="global" 
+                       name="global" 
+                       [(ngModel)]="category.global"
+                       (change)="onGlobalChange()">
+                <label for="global">Global</label>
+              </div>
+            </div>
+
+            <!-- Companies Multi-select -->
+            <div class="row" *ngIf="!category.global">
+              <label>Companies<span class="required">*</span></label>
+              <select name="entities" 
+                      [(ngModel)]="category.entities" 
+                      multiple 
+                      size="4" 
+                      class="field">
+                <option *ngFor="let company of companies" [value]="company.id">
+                  {{ company.description }}
+                </option>
+              </select>
+            </div>
+
+            <!-- One Item Per Order -->
+            <div class="row">
+              <label></label>
+              <div class="checkbox-wrapper">
+                <input type="checkbox" 
+                       id="onePerOrder" 
+                       name="onePerOrder" 
+                       [(ngModel)]="category.onePerOrder"
+                       (change)="onOnePerOrderChange()"
+                       [disabled]="category.onePerCustomer">
+                <label for="onePerOrder">One Item Per Order</label>
+              </div>
+            </div>
+
+            <!-- One Item Per Customer -->
+            <div class="row">
+              <label></label>
+              <div class="checkbox-wrapper">
+                <input type="checkbox" 
+                       id="onePerCustomer" 
+                       name="onePerCustomer" 
+                       [(ngModel)]="category.onePerCustomer"
+                       (change)="onOnePerCustomerChange()"
+                       [disabled]="category.onePerOrder">
+                <label for="onePerCustomer">One Item Per Customer</label>
+              </div>
+            </div>
+
+            <!-- Allow Asset Management -->
+            <div class="row">
+              <label></label>
+              <div class="checkbox-wrapper">
+                <input type="checkbox" 
+                       id="allowAssetManagement" 
+                       name="allowAssetManagement" 
+                       [(ngModel)]="category.allowAssetManagement">
+                <label for="allowAssetManagement">Allow Asset Management</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="column">
+            <!-- Name -->
+            <div class="row">
+              <label>Name<span class="required">*</span></label>
+              <input type="text" 
+                     name="description" 
+                     [(ngModel)]="category.description" 
+                     class="field" 
+                     required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+          <button type="submit" class="submit save" [disabled]="loading">
+            <span>{{ loading ? 'SAVING...' : 'SAVE CHANGES' }}</span>
+          </button>
+          <button type="button" class="submit cancel" (click)="cancel()">
+            <span>CANCEL</span>
+          </button>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+</div>

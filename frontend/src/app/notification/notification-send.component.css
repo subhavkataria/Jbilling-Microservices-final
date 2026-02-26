@@ -1,0 +1,27 @@
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+}
+
+textarea {
+  font-family: inherit;
+  resize: vertical;
+}
+
+fieldset {
+  margin: 15px 0;
+  padding: 15px;
+  border: 1px solid #ddd;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 10px;
+}

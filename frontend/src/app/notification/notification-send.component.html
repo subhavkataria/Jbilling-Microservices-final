@@ -1,0 +1,42 @@
+<div class="container">
+  <div class="heading">
+    <strong>Send Notification</strong>
+  </div>
+
+  <div *ngIf="error" class="msg-box error">{{ error }}</div>
+  <div *ngIf="success" class="msg-box success">{{ success }}</div>
+
+  <div class="box">
+    <div class="sub-box">
+      <form (ngSubmit)="send()">
+        <fieldset>
+          <legend>Notification Details</legend>
+          
+          <label>Recipient Email *</label>
+          <input type="email" [(ngModel)]="notification.recipient" name="recipient" required>
+          
+          <label>Subject *</label>
+          <input type="text" [(ngModel)]="notification.subject" name="subject" required>
+          
+          <label>Type</label>
+          <select [(ngModel)]="notification.type" name="type">
+            <option value="EMAIL">Email</option>
+            <option value="SMS">SMS</option>
+            <option value="INVOICE">Invoice</option>
+            <option value="PAYMENT">Payment</option>
+          </select>
+          
+          <label>Message Body *</label>
+          <textarea [(ngModel)]="notification.body" name="body" rows="10" required></textarea>
+        </fieldset>
+
+        <div class="btn-box">
+          <button type="submit" class="submit save" [disabled]="loading">
+            <span>{{ loading ? 'Sending...' : 'Send' }}</span>
+          </button>
+          <a class="submit cancel" (click)="cancel()"><span>Cancel</span></a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

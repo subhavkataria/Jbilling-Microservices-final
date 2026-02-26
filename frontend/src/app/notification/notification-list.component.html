@@ -1,0 +1,57 @@
+<div class="container">
+  <div class="heading">
+    <strong>Notifications</strong>
+    <a class="submit add" (click)="sendNotification()" style="float:right; margin-top:-5px;">
+      <span>Send Notification</span>
+    </a>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading notifications...</div>
+  
+  <div *ngIf="error" class="msg-box error">{{ error }}</div>
+
+  <div class="table-box" *ngIf="!loading && !error && notifications.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Recipient</th>
+          <th>Subject</th>
+          <th class="medium">Type</th>
+          <th class="medium">Sent Date</th>
+          <th class="small">Status</th>
+          <th class="small">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let notification of notifications">
+          <td>{{ notification.id }}</td>
+          <td>{{ notification.recipient }}</td>
+          <td><a class="cell" (click)="viewNotification(notification.id!)">{{ notification.subject }}</a></td>
+          <td class="medium">{{ notification.type }}</td>
+          <td class="medium">{{ notification.sentDate | date:'short' }}</td>
+          <td class="small">
+            <span [class.status-sent]="notification.status === 'SENT'" 
+                  [class.status-pending]="notification.status === 'PENDING'"
+                  [class.status-failed]="notification.status === 'FAILED'">
+              {{ notification.status }}
+            </span>
+          </td>
+          <td class="small">
+            <a class="submit" (click)="viewNotification(notification.id!)" style="width:60px; margin:2px;">
+              <span>View</span>
+            </a>
+            <a class="submit" (click)="deleteNotification(notification.id!)" style="width:60px; margin:2px;">
+              <span>Delete</span>
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && !error && notifications.length === 0" class="no-data">
+    <p>No notifications found</p>
+    <button (click)="sendNotification()" style="margin-top: 10px;">Send First Notification</button>
+  </div>
+</div>

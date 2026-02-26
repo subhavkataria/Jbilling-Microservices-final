@@ -1,0 +1,99 @@
+<div id="wrapper">
+  <!-- Header -->
+  <div id="header">
+    <h1><a routerLink="/">jBilling</a></h1>
+    
+    <!-- Search Form -->
+    <div class="search">
+      <form name="search-form" (submit)="onSearch($event)">
+        <fieldset>
+          <button type="submit" class="btn" style="background: none; border: none; cursor: pointer;">
+            <img src="assets/images/icon-search.gif" alt="Search" />
+          </button>
+          <div class="input-bg">
+            <input type="text" 
+                   name="id" 
+                   [(ngModel)]="searchQuery"
+                   placeholder="Search"
+                   class="default" />
+            <a href="#" class="open" (click)="toggleSearchPopup($event)"></a>
+            <div class="popup" [class.active]="showSearchPopup">
+              <div class="top-bg">
+                <div class="btm-bg">
+                  <div class="input-row">
+                    <input type="radio" id="customers" name="type" value="CUSTOMERS" [(ngModel)]="searchType" />
+                    <label for="customers">Customers</label>
+                  </div>
+                  <div class="input-row">
+                    <input type="radio" id="orders" name="type" value="ORDERS" [(ngModel)]="searchType" />
+                    <label for="orders">Orders</label>
+                  </div>
+                  <div class="input-row">
+                    <input type="radio" id="invoices" name="type" value="INVOICES" [(ngModel)]="searchType" />
+                    <label for="invoices">Invoices</label>
+                  </div>
+                  <div class="input-row">
+                    <input type="radio" id="payments" name="type" value="PAYMENTS" [(ngModel)]="searchType" />
+                    <label for="payments">Payments</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+
+    <!-- Top Navigation -->
+    <ul class="top-nav">
+      <li>{{companyName}}</li>
+      <li>Greeting {{userName}}!</li>
+      <li><a routerLink="/account" class="account">My Account</a></li>
+      <li><a href="http://www.webdatatechnologies.in/training.html" class="training" target="_blank">Training</a></li>
+      <li><a href="mailto:support@webdataconsulting.in" target="_top" class="help">Help</a></li>
+      <li><a routerLink="/logout" class="logout">Logout</a></li>
+    </ul>
+
+    <!-- Main Navigation Tabs -->
+    <div id="navigation">
+      <ul id="navList">
+        <li *ngFor="let tab of visibleTabs" [class.active]="isActive(tab.route)">
+          <a *ngIf="!tab.external" [routerLink]="tab.route"><span>{{tab.label}}</span><em></em></a>
+          <a *ngIf="tab.external" (click)="navigateToTab(tab, $event)" style="cursor: pointer;" title="Opens in new tab"><span>{{tab.label}}</span><em></em></a>
+        </li>
+        <li *ngIf="hiddenTabs.length > 0">
+          <a (click)="toggleDropdown($event)"><span>+</span></a>
+          <ul [class.show]="showDropdown">
+            <li *ngFor="let tab of hiddenTabs">
+              <a *ngIf="!tab.external" [routerLink]="tab.route"><span>{{tab.label}}</span><em></em></a>
+              <a *ngIf="tab.external" (click)="navigateToTab(tab, $event)" style="cursor: pointer;" title="Opens in new tab"><span>{{tab.label}}</span><em></em></a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Breadcrumbs -->
+  <div class="breadcrumbs" *ngIf="breadcrumbs.length > 0">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span>
+        <span *ngFor="let breadcrumb of breadcrumbs; let last = last">
+          <a (click)="navigateToBreadcrumb(breadcrumb)" style="cursor: pointer;">{{ breadcrumb.label }}</a>
+          <span *ngIf="!last" class="separator">»</span>
+        </span>
+      </span>
+      <a class="add-shortcut" style="cursor: pointer;">Add Shortcut</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div id="main">
+    <router-outlet></router-outlet>
+  </div>
+
+  <!-- Footer -->
+  <div id="footer">
+    Web Data Technologies LLP - Version 1.0.0
+  </div>
+</div>

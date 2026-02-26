@@ -1,0 +1,293 @@
+/* Legacy jBilling mediation upload styles */
+#main {
+  overflow: hidden;
+  height: auto;
+  padding: 9px 30px 54px;
+  background: #f0f0f0;
+}
+
+.column-hold {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+
+/* Headings - matching legacy jBilling exactly */
+.heading {
+  background-color: #C6CFFF;
+  background-image: linear-gradient(to bottom, #C6CFFF 0%, #C6CFFF 3%, #C6CFFF 100%);
+  border-radius: 3px 3px 0 0;
+  border: 1px solid #067ead;
+  text-shadow: rgba(255, 255, 255, 0.4) 0 1px 0;
+  color: #067ead;
+  height: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0 9px 0 10px;
+  line-height: 30px;
+  margin-bottom: 0;
+}
+
+/* Box styling - matching legacy jBilling */
+.box {
+  -webkit-box-shadow: rgba(0, 0, 0, 0.25) 0 0px 6px 0px inset;
+  -moz-box-shadow: rgba(0, 0, 0, 0.25) 0 0px 6px 0px inset;
+  box-shadow: rgba(0, 0, 0, 0.25) 0 0px 6px 0px inset;
+  background-color: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  border-width: 0 1px 1px 1px;
+  border-radius: 0 0 3px 3px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.sub-box {
+  padding: 20px;
+  background: white;
+  margin: 10px;
+  border-radius: 3px;
+}
+
+/* Form styling - matching legacy jBilling */
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  font-weight: bold;
+  font-size: 12px;
+  color: #067ead;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  padding: 0;
+}
+
+.form-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-weight: bold;
+  font-size: 11px;
+  color: #383838;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  background: white;
+  color: #383838;
+  font-size: 12px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #067ead;
+  outline: none;
+  box-shadow: 0 0 3px rgba(6, 126, 173, 0.3);
+}
+
+/* File info styling */
+.file-info {
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-radius: 3px;
+  border: 1px solid #e0e0e0;
+  margin-top: 10px;
+}
+
+.file-info p {
+  margin: 5px 0;
+  font-size: 11px;
+  color: #666;
+}
+
+.file-info strong {
+  color: #383838;
+  font-weight: bold;
+}
+
+/* Checkbox styling */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+  font-size: 11px;
+  color: #383838;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+/* Help text */
+.help-text {
+  color: #666;
+  font-style: italic;
+  font-size: 11px;
+  margin-top: 15px;
+  line-height: 1.4;
+}
+
+/* Button styling - matching legacy jBilling exactly */
+.btn-box {
+  overflow: hidden;
+  padding: 8px;
+  height: auto;
+  margin: 0;
+  background: #f7f7f7;
+  border-top: 1px solid #e0e0e0;
+}
+
+.btn-box.buttons ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 10px;
+}
+
+.btn-box.buttons ul li {
+  margin: 0;
+  padding: 0;
+}
+
+.submit {
+  background-color: #6471B5;
+  background-image: linear-gradient(to bottom, #7a85c4 0%, #6471B5 100%);
+  border-radius: 2px;
+  box-shadow: rgba(255, 255, 255, 0.3) 0 1px 0 inset;
+  text-shadow: rgba(0, 0, 0, 0.4) 0 -1px 0;
+  border: 1px solid #4a5a9e;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 11px;
+  line-height: 24px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  padding: 0 12px;
+  text-decoration: none;
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+}
+
+.submit:hover:not(:disabled) {
+  background-color: #7a85c4;
+  background-image: linear-gradient(to bottom, #8a95d4 0%, #7a85c4 100%);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.submit:disabled {
+  background-color: #999999;
+  background-image: linear-gradient(to bottom, #aaaaaa 0%, #999999 100%);
+  border: 1px solid #888888;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.submit.save {
+  background-color: #5a9a3a;
+  background-image: linear-gradient(to bottom, #6aaa4a 0%, #5a9a3a 100%);
+  border: 1px solid #4a8a2a;
+}
+
+.submit.save:hover:not(:disabled) {
+  background-color: #6aaa4a;
+  background-image: linear-gradient(to bottom, #7aba5a 0%, #6aaa4a 100%);
+}
+
+.submit.cancel {
+  background-color: #999999;
+  background-image: linear-gradient(to bottom, #aaaaaa 0%, #999999 100%);
+  border: 1px solid #888888;
+}
+
+.submit.cancel:hover {
+  background-color: #aaaaaa;
+  background-image: linear-gradient(to bottom, #bbbbbb 0%, #aaaaaa 100%);
+}
+
+/* Progress styling */
+.progress-box {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 3px;
+  border: 1px solid #e0e0e0;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background-color: #e9ecef;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #5a9a3a;
+  background-image: linear-gradient(to bottom, #6aaa4a 0%, #5a9a3a 100%);
+  transition: width 0.3s ease;
+}
+
+.progress-box p {
+  margin: 0;
+  font-size: 11px;
+  color: #666;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Messages - matching legacy jBilling */
+.msg-box {
+  padding: 20px;
+  border-radius: 3px;
+  margin: 20px 0;
+  font-size: 12px;
+}
+
+.msg-box.error {
+  background: #f8dec7;
+  border: 1px solid #e9a66b;
+  color: #8a6914;
+}
+
+.msg-box.success {
+  color: #3c763d;
+  background: #dff0d8;
+  border: 1px solid #d6e9c6;
+}

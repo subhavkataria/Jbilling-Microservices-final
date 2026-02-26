@@ -1,0 +1,271 @@
+<div id="main">
+  <div class="columns-holder">
+    <!-- Left Column - Filters -->
+    <div class="column" id="left-column">
+      <div class="heading">
+        <strong>Filters</strong>
+      </div>
+      
+      <div id="filters">
+        <ul class="accordion">
+          <li *ngFor="let filter of visibleFilters" [class.expanded]="filter.expanded">
+            <span class="title" [class.active]="isFilterActive(filter)" (click)="toggleFilter(filter)">
+              {{ filter.label }}
+            </span>
+            <a *ngIf="canRemoveFilter(filter)" class="delete" (click)="removeFilter(filter.name); $event.stopPropagation()" title="Remove filter"></a>
+            
+            <div class="slide">
+              <fieldset>
+                <!-- Configuration Select -->
+                <div class="input-row" *ngIf="filter.name === 'configuration'">
+                  <div class="select-bg">
+                    <select [(ngModel)]="filter.value" (change)="applyFilters()">
+                      <option *ngFor="let opt of filter.options" [ngValue]="opt.value">
+                        {{ opt.label }}
+                      </option>
+                    </select>
+                  </div>
+                  <label>{{ filter.label }}</label>
+                </div>
+                
+                <!-- Process Date Range -->
+                <ng-container *ngIf="filter.name === 'processDate'">
+                  <div class="input-row">
+                    <div class="input-bg">
+                      <input type="date" [(ngModel)]="dateFrom" (change)="applyFilters()" placeholder="From">
+                    </div>
+                    <label>From</label>
+                  </div>
+                  <div class="input-row">
+                    <div class="input-bg">
+                      <input type="date" [(ngModel)]="dateTo" (change)="applyFilters()" placeholder="To">
+                    </div>
+                    <label>To</label>
+                  </div>
+                </ng-container>
+                
+                <!-- Records Count Range -->
+                <ng-container *ngIf="filter.name === 'recordsCount'">
+                  <div class="input-row">
+                    <div class="input-bg">
+                      <input type="number" [(ngModel)]="minRecords" (keyup.enter)="applyFilters()" placeholder="Min">
+                    </div>
+                    <label>Min</label>
+                  </div>
+                  <div class="input-row">
+                    <div class="input-bg">
+                      <input type="number" [(ngModel)]="maxRecords" (keyup.enter)="applyFilters()" placeholder="Max">
+                    </div>
+                    <label>Max</label>
+                  </div>
+                </ng-container>
+                
+                <!-- Generic Number Input -->
+                <div class="input-row" *ngIf="filter.type === 'number' && filter.name !== 'recordsCount'">
+                  <div class="input-bg">
+                    <input type="number" [(ngModel)]="filter.value" (keyup.enter)="applyFilters()" [placeholder]="filter.label">
+                  </div>
+                  <label>{{ filter.label }}</label>
+                </div>
+              </fieldset>
+            </div>
+          </li>
+        </ul>
+        
+        <!-- Filter controls -->
+        <div class="btn-hold">
+          <!-- Apply filters -->
+          <a class="submit apply" (click)="applyFilters()">
+            <span>Apply</span>
+          </a>
+          
+          <!-- Add another filter -->
+          <div class="dropdown">
+            <a class="submit add" (click)="toggleFilterDropdown()">
+              <span>Add Filter</span>
+            </a>
+            <div class="drop" *ngIf="showFilterDropdown && hiddenFilters.length > 0">
+              <ul>
+                <li *ngFor="let filter of hiddenFilters">
+                  <a (click)="addFilter(filter.name)">{{ filter.label }}</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Right Column - Process List and Process Run -->
+    <div class="column">
+      <div class="columns-holder">
+        <!-- Process List Column -->
+        <div class="column">
+          <div class="heading">
+            <strong>Mediation Processes</strong>
+          </div>
+
+          <div *ngIf="loading" class="loading">Loading processes...</div>
+          
+          <div *ngIf="error" class="msg-box error">
+            {{ error }}
+            <br><br>
+            <strong>Troubleshooting:</strong>
+            <ul>
+              <li>Check if API Gateway is running on port 8090</li>
+              <li>Check if Mediation Service is running on port 8082</li>
+              <li>Check if Eureka Server is running on port 8761</li>
+            </ul>
+            <button (click)="loadProcesses()">Retry</button>
+          </div>
+
+          <div class="table-box" *ngIf="!loading && !error && processes.length > 0">
+            <table id="processes" cellspacing="0" cellpadding="0">
+              <thead>
+                <tr>
+                  <th class="large2" (click)="sortBy('id')">ID</th>
+                  <th class="small2" (click)="sortBy('startDatetime')">Start Date</th>
+                  <th class="small2" (click)="sortBy('endDatetime')">End Date</th>
+                  <th class="small">Total Records</th>
+                  <th class="small" (click)="sortBy('ordersAffected')">Orders Affected</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let process of processes; trackBy: trackByProcessId" 
+                    [id]="'mediation-' + process.id" 
+                    [class.active]="isProcessSelected(process)">
+                  <td>
+                    <a class="cell double" (click)="selectProcess(process)">
+                      <strong>{{ process.id }}</strong>
+                      <em>{{ process.configurationName || 'Config ' + process.configurationId }}</em>
+                    </a>
+                  </td>
+                  <td>
+                    <a class="cell" (click)="selectProcess(process)">
+                      {{ process.startDatetime | date:'M/d/yy h:mm:ss a' }}
+                    </a>
+                  </td>
+                  <td>
+                    <a class="cell" (click)="selectProcess(process)">
+                      {{ process.endDatetime | date:'M/d/yy h:mm:ss a' }}
+                    </a>
+                  </td>
+                  <td>
+                    <a class="cell" (click)="selectProcess(process)">
+                      {{ process.recordsProcessed || 0 }}
+                    </a>
+                  </td>
+                  <td>
+                    <a class="cell" (click)="selectProcess(process)">
+                      {{ process.ordersAffected || 0 }}
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            
+            <div class="pager-box">
+              <div class="row">
+                <div class="results">
+                  <span>Showing {{ ((currentPage - 1) * pageSize) + 1 }} to {{ Math.min(currentPage * pageSize, totalCount) }} of {{ totalCount }} entries</span>
+                </div>
+              </div>
+              <div class="row">
+                <button (click)="previousPage()" [disabled]="currentPage <= 1">Previous</button>
+                <span>Page {{ currentPage }} of {{ totalPages }}</span>
+                <button (click)="nextPage()" [disabled]="currentPage >= totalPages">Next</button>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="!loading && !error && processes.length === 0" class="no-data">
+            <div class="heading"><strong><em>No processes found</em></strong></div>
+            <div class="box">
+              <div class="sub-box">
+                <em>No mediation processes match your criteria</em>
+                <br><br>
+                <a class="submit" (click)="loadSampleData()">
+                  <span>Load Sample Data</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Process Details Column - Always shown with placeholder when no selection -->
+        <div class="column">
+          <div class="heading">
+            <strong>Process Details<span *ngIf="selectedProcess"> <em>{{ selectedProcess.id }}</em></span></strong>
+          </div>
+          
+          <div *ngIf="selectedProcess">
+            <div class="box">
+              <table cellspacing="0" cellpadding="0" class="dataTable">
+                <tbody>
+                  <tr>
+                    <td>ID</td>
+                    <td class="value">{{ selectedProcess.id }}</td>
+                  </tr>
+                  <tr>
+                    <td>Configuration</td>
+                    <td class="value">{{ selectedProcess.configurationName || 'Config ' + selectedProcess.configurationId }}</td>
+                  </tr>
+                  <tr>
+                    <td>Start Time</td>
+                    <td class="value">{{ selectedProcess.startDatetime | date:'M/d/yy h:mm:ss a' }}</td>
+                  </tr>
+                  <tr>
+                    <td>End Time</td>
+                    <td class="value">{{ selectedProcess.endDatetime | date:'M/d/yy h:mm:ss a' }}</td>
+                  </tr>
+                  <tr>
+                    <td>Total Runtime</td>
+                    <td class="value">
+                      <span *ngIf="selectedProcess.startDatetime && selectedProcess.endDatetime">
+                        {{ getRuntime(selectedProcess.startDatetime, selectedProcess.endDatetime) }}
+                      </span>
+                      <span *ngIf="!selectedProcess.startDatetime || !selectedProcess.endDatetime">-</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Records</td>
+                    <td class="value">{{ selectedProcess.recordsProcessed || 0 }}</td>
+                  </tr>
+                  <tr>
+                    <td>Orders Affected</td>
+                    <td class="value">{{ selectedProcess.ordersAffected || 0 }}</td>
+                  </tr>
+                  <tr *ngIf="selectedProcess.errorsCount">
+                    <td>Errors</td>
+                    <td class="value error-count">{{ selectedProcess.errorsCount || 0 }}</td>
+                  </tr>
+                  <tr *ngIf="selectedProcess.readerPlugin">
+                    <td>Reader Plugin</td>
+                    <td class="value">{{ selectedProcess.readerPlugin }}</td>
+                  </tr>
+                  <tr *ngIf="selectedProcess.processorPlugin">
+                    <td>Processor Plugin</td>
+                    <td class="value">{{ selectedProcess.processorPlugin }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <div class="btn-box">
+              <a class="submit" (click)="viewRecords(selectedProcess.id!)">
+                <span>View Records</span>
+              </a>
+              <a class="submit" (click)="downloadReport(selectedProcess.id!)">
+                <span>Download Report</span>
+              </a>
+            </div>
+          </div>
+          
+          <div *ngIf="!selectedProcess" class="placeholder-message">
+            <p><em>Select a process to view details</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

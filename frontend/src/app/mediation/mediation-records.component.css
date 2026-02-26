@@ -1,0 +1,352 @@
+/* Legacy jBilling mediation records styles */
+#main {
+  overflow: hidden;
+  height: auto;
+  padding: 9px 30px 54px;
+  background: #f0f0f0;
+}
+
+.column-hold {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  min-height: calc(100vh - 100px);
+}
+
+.column {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Headings - matching legacy jBilling exactly */
+.heading {
+  background-color: #C6CFFF;
+  background-image: linear-gradient(to bottom, #C6CFFF 0%, #C6CFFF 3%, #C6CFFF 100%);
+  border-radius: 3px 3px 0 0;
+  border: 1px solid #067ead;
+  text-shadow: rgba(255, 255, 255, 0.4) 0 1px 0;
+  color: #067ead;
+  height: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0 9px 0 10px;
+  line-height: 30px;
+  margin-bottom: 0;
+}
+
+/* Filter box styling */
+.box {
+  -webkit-box-shadow: rgba(0, 0, 0, 0.25) 0 0px 6px 0px inset;
+  -moz-box-shadow: rgba(0, 0, 0, 0.25) 0 0px 6px 0px inset;
+  box-shadow: rgba(0, 0, 0, 0.25) 0 0px 6px 0px inset;
+  background-color: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  border-width: 0 1px 1px 1px;
+  border-radius: 0 0 3px 3px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.form-box {
+  padding: 15px;
+  background: white;
+  margin: 10px;
+  border-radius: 3px;
+}
+
+.form-box .row {
+  display: flex;
+  gap: 20px;
+  align-items: end;
+}
+
+.form-box .column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-box label {
+  font-weight: bold;
+  font-size: 11px;
+  color: #383838;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.form-box input,
+.form-box select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  background: white;
+  color: #383838;
+  font-size: 12px;
+}
+
+.form-box input:focus,
+.form-box select:focus {
+  border-color: #067ead;
+  outline: none;
+  box-shadow: 0 0 3px rgba(6, 126, 173, 0.3);
+}
+
+/* Tables - matching legacy jBilling exactly */
+.table-box {
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-scroll {
+  overflow: auto;
+  flex: 1;
+}
+
+.table-box table {
+  border-radius: 3px;
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 1px 6px 0px inset;
+  border-radius: 3px 3px 0 0;
+  width: 100%;
+  margin: 0;
+  border-spacing: 0px;
+  padding: 0px;
+  border-collapse: separate;
+  background: #f7f7f7;
+  border: 1px solid #cfcfcf;
+  border-width: 0 1px 1px 1px;
+  position: relative;
+}
+
+.table-box th {
+  background-color: #C6CFFF;
+  background-image: linear-gradient(to bottom, #C6CFFF 0%, #C6CFFF 3%, #C6CFFF 100%);
+  position: relative;
+  border: 1px solid #067ead;
+  border-radius: 0;
+  border-width: 1px 0 1px;
+  text-align: left;
+  text-shadow: rgba(255, 255, 255, 0.4) 0 1px 0;
+  color: #067ead;
+  height: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 3px 0 3px 15px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.table-box tbody tr {
+  border: 5px solid transparent;
+  vertical-align: middle;
+  width: 100%;
+  height: 30px;
+}
+
+.table-box tbody tr:hover td {
+  background: #E7EDFF;
+}
+
+.table-box tbody td {
+  box-sizing: border-box;
+  background-color: white;
+  border-top: 1px solid #dbdbdb;
+  border-bottom: 2px solid #dbdbdb;
+  height: 52px;
+  vertical-align: middle;
+  padding: 3px 0;
+}
+
+.table-box tbody td:first-child {
+  padding: 3px 0 3px 15px;
+}
+
+.table-box tbody td:last-child {
+  padding: 3px 15px 3px 0;
+}
+
+.table-box tbody td a {
+  color: #343434;
+  text-decoration: none;
+}
+
+.cell {
+  display: block;
+  padding: 10px 8px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  min-height: 20px;
+  font-size: 12px;
+}
+
+.cell:hover {
+  color: #067ead;
+}
+
+/* Status styling */
+.status-success {
+  color: #5a9a3a;
+  font-weight: bold;
+}
+
+.status-info {
+  color: #067ead;
+  font-weight: bold;
+}
+
+.status-error {
+  color: #d4a017;
+  font-weight: bold;
+}
+
+.status-default {
+  color: #666;
+}
+
+/* Pagination - matching legacy jBilling */
+.pager-box {
+  overflow: hidden;
+  height: 1%;
+  padding: 10px;
+  background: #f7f7f7;
+  border-top: 1px solid #e0e0e0;
+}
+
+.pager-box .row {
+  clear: both;
+  overflow: auto;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pager-box .row:last-child {
+  margin-bottom: 0;
+}
+
+.pager-box .results {
+  float: left;
+  text-align: left;
+  font-size: 11px;
+  color: #666;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.pager button {
+  background-color: #6471B5;
+  background-image: linear-gradient(to bottom, #7a85c4 0%, #6471B5 100%);
+  border-radius: 2px;
+  box-shadow: rgba(255, 255, 255, 0.3) 0 1px 0 inset;
+  text-shadow: rgba(0, 0, 0, 0.4) 0 -1px 0;
+  border: 1px solid #4a5a9e;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 11px;
+  line-height: 24px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  padding: 0 12px;
+  margin: 0 3px;
+}
+
+.pager button:hover:not(:disabled) {
+  background-color: #7a85c4;
+  background-image: linear-gradient(to bottom, #8a95d4 0%, #7a85c4 100%);
+}
+
+.pager button:disabled {
+  background-color: #999999;
+  background-image: linear-gradient(to bottom, #aaaaaa 0%, #999999 100%);
+  border: 1px solid #888888;
+  cursor: not-allowed;
+}
+
+.pager span {
+  font-weight: bold;
+  color: #333;
+  font-size: 11px;
+}
+
+/* Button styling - matching legacy jBilling exactly */
+.btn-box {
+  overflow: hidden;
+  padding: 8px;
+  height: auto;
+  margin: 0;
+  background: #f7f7f7;
+  border-top: 1px solid #e0e0e0;
+}
+
+.btn-box .row {
+  display: flex;
+  gap: 10px;
+}
+
+.submit {
+  background-color: #6471B5;
+  background-image: linear-gradient(to bottom, #7a85c4 0%, #6471B5 100%);
+  border-radius: 2px;
+  box-shadow: rgba(255, 255, 255, 0.3) 0 1px 0 inset;
+  text-shadow: rgba(0, 0, 0, 0.4) 0 -1px 0;
+  border: 1px solid #4a5a9e;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 11px;
+  line-height: 24px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  padding: 0 12px;
+  text-decoration: none;
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+}
+
+.submit:hover {
+  background-color: #7a85c4;
+  background-image: linear-gradient(to bottom, #8a95d4 0%, #7a85c4 100%);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Messages */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  font-style: italic;
+}
+
+.no-data {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.msg-box.error {
+  background: #f8dec7;
+  border: 1px solid #e9a66b;
+  padding: 20px;
+  border-radius: 4px;
+  margin: 20px;
+}

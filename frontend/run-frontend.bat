@@ -1,0 +1,6 @@
+@echo off
+echo Installing Angular dependencies...
+call npm install
+
+echo Starting Angular development server...
+call npm start

@@ -1,0 +1,88 @@
+<div class="container">
+  <div class="heading">
+    <strong>Customer Details</strong>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading...</div>
+  <div *ngIf="error" class="msg-box error">{{ error }}</div>
+
+  <div *ngIf="customer && !loading" class="box">
+    <div class="sub-box">
+      <table class="details">
+        <tr>
+          <td><strong>ID:</strong></td>
+          <td>{{ customer.id }}</td>
+        </tr>
+        <tr>
+          <td><strong>Username:</strong></td>
+          <td>{{ customer.username }}</td>
+        </tr>
+        <tr>
+          <td><strong>Email:</strong></td>
+          <td>{{ customer.email }}</td>
+        </tr>
+        <tr>
+          <td><strong>Name:</strong></td>
+          <td>{{ customer.firstName }} {{ customer.lastName }}</td>
+        </tr>
+        <tr>
+          <td><strong>Organization:</strong></td>
+          <td>{{ customer.organizationName }}</td>
+        </tr>
+        <tr>
+          <td><strong>Phone:</strong></td>
+          <td>{{ customer.phoneNumber }}</td>
+        </tr>
+        <tr>
+          <td><strong>Address:</strong></td>
+          <td>{{ customer.address1 }}, {{ customer.city }}, {{ customer.stateProvince }} {{ customer.postalCode }}</td>
+        </tr>
+        <tr>
+          <td><strong>Balance:</strong></td>
+          <td>{{ customer.dynamicBalance | currency }}</td>
+        </tr>
+        <tr>
+          <td><strong>Credit Limit:</strong></td>
+          <td>{{ customer.creditLimit | currency }}</td>
+        </tr>
+        <tr>
+          <td><strong>Auto Recharge:</strong></td>
+          <td>{{ customer.autoRecharge | currency }}</td>
+        </tr>
+        <tr>
+          <td><strong>Recharge Threshold:</strong></td>
+          <td>{{ customer.rechargeThreshold | currency }}</td>
+        </tr>
+        <tr>
+          <td><strong>Monthly Limit:</strong></td>
+          <td>{{ customer.monthlyLimit | currency }}</td>
+        </tr>
+        <tr>
+          <td><strong>Parent ID:</strong></td>
+          <td>{{ customer.parentId }}</td>
+        </tr>
+        <tr>
+          <td><strong>Partner ID:</strong></td>
+          <td>{{ customer.partnerId }}</td>
+        </tr>
+        <tr>
+          <td><strong>Account Type ID:</strong></td>
+          <td>{{ customer.accountTypeId }}</td>
+        </tr>
+        <tr>
+          <td><strong>Invoice Design:</strong></td>
+          <td>{{ customer.invoiceDesign }}</td>
+        </tr>
+        <tr>
+          <td><strong>Use Parent Pricing:</strong></td>
+          <td>{{ customer.useParentPricing ? 'Yes' : 'No' }}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="btn-box">
+    <a class="submit edit" (click)="edit()"><span>Edit</span></a>
+    <a class="submit" (click)="back()"><span>Back to List</span></a>
+  </div>
+</div>

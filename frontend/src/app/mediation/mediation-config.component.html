@@ -1,0 +1,182 @@
+<div class="column-hold">
+  <div class="column">
+    <div class="table-box">
+      <table id="tbl-mediation-config" cellspacing="0" cellpadding="0">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Order</th>
+            <th>Plugin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let config of configurations; trackBy: trackByConfigId" 
+              [id]="'config-' + config.id" 
+              [class.active]="isConfigSelected(config)">
+            <td>
+              <a class="cell double" (click)="selectConfiguration(config)">
+                <strong>{{ config.name }}</strong>
+                <em>ID: {{ config.id }}</em>
+              </a>
+            </td>
+            <td>
+              <a class="cell" (click)="selectConfiguration(config)">
+                {{ config.orderValue }}
+              </a>
+            </td>
+            <td>
+              <a class="cell" (click)="selectConfiguration(config)">
+                ({{ config.pluggableTaskId }}) {{ config.pluginDescription || 'Mediation Reader Plugin' }}
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="btn-box">
+      <a class="submit add" (click)="createConfiguration()">
+        <span>Create</span>
+      </a>
+      <a class="submit" (click)="backToList()">
+        <span>Back to Processes</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="column">
+    <div *ngIf="showEditForm" class="column-hold">
+      <div class="heading">
+        <strong>
+          <span *ngIf="!editingConfig?.id || editingConfig?.id === 0">Add Mediation Configuration</span>
+          <span *ngIf="editingConfig?.id && editingConfig?.id > 0">Edit Mediation Configuration</span>
+        </strong>
+      </div>
+
+      <form (ngSubmit)="saveConfiguration()" #configForm="ngForm">
+        <div class="box">
+          <fieldset>
+            <div class="form-columns">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" 
+                       id="name" 
+                       name="name" 
+                       class="field" 
+                       [(ngModel)]="editingConfig!.name" 
+                       required>
+              </div>
+
+              <div class="form-group">
+                <label for="pluggableTaskId">Plugin</label>
+                <select id="pluggableTaskId" 
+                        name="pluggableTaskId" 
+                        [(ngModel)]="editingConfig!.pluggableTaskId" 
+                        required>
+                  <option value="1">(Id:1) CSV File Reader</option>
+                  <option value="2">(Id:2) Fixed Width File Reader</option>
+                  <option value="3">(Id:3) XML File Reader</option>
+                  <option value="4">(Id:4) Database Reader</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="orderValue">Order</label>
+                <input type="number" 
+                       id="orderValue" 
+                       name="orderValue" 
+                       class="field" 
+                       [(ngModel)]="editingConfig!.orderValue" 
+                       required>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="btn-box buttons">
+          <ul>
+            <li>
+              <button type="submit" class="submit save" [disabled]="!configForm.form.valid">
+                <span>Save</span>
+              </button>
+            </li>
+            <li>
+              <a class="submit cancel" (click)="cancelEdit()">
+                <span>Cancel</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </form>
+    </div>
+
+    <div *ngIf="selectedConfig && !showEditForm" class="column-hold">
+      <div class="heading">
+        <strong>Configuration <em>{{ selectedConfig.name }}</em></strong>
+      </div>
+
+      <div class="box">
+        <table cellspacing="0" cellpadding="0" class="dataTable">
+          <tbody>
+            <tr>
+              <td>ID</td>
+              <td class="value">{{ selectedConfig.id }}</td>
+            </tr>
+            <tr>
+              <td>Name</td>
+              <td class="value">{{ selectedConfig.name }}</td>
+            </tr>
+            <tr>
+              <td>Order</td>
+              <td class="value">{{ selectedConfig.orderValue }}</td>
+            </tr>
+            <tr>
+              <td>Plugin ID</td>
+              <td class="value">{{ selectedConfig.pluggableTaskId }}</td>
+            </tr>
+            <tr>
+              <td>Plugin Description</td>
+              <td class="value">{{ selectedConfig.pluginDescription || 'Mediation Reader Plugin' }}</td>
+            </tr>
+            <tr>
+              <td>Entity ID</td>
+              <td class="value">{{ selectedConfig.entityId }}</td>
+            </tr>
+            <tr>
+              <td>Created</td>
+              <td class="value">{{ selectedConfig.createDatetime | date:'M/d/yy h:mm:ss a' }}</td>
+            </tr>
+            <tr>
+              <td>Version</td>
+              <td class="value">{{ selectedConfig.versionNum }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="btn-box">
+        <a class="submit" (click)="editConfiguration(selectedConfig)">
+          <span>Edit</span>
+        </a>
+        <a class="submit" (click)="triggerMediation(selectedConfig)">
+          <span>Trigger Mediation</span>
+        </a>
+        <a class="submit delete" (click)="deleteConfiguration(selectedConfig)">
+          <span>Delete</span>
+        </a>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading">Loading configurations...</div>
+    
+    <div *ngIf="error" class="msg-box error">
+      {{ error }}
+      <button (click)="loadConfigurations()">Retry</button>
+    </div>
+
+    <div *ngIf="!loading && !error && configurations.length === 0 && !showEditForm" class="no-data">
+      <p>No mediation configurations found</p>
+      <button (click)="createConfiguration()">Create First Configuration</button>
+    </div>
+  </div>
+</div>

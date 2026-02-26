@@ -1,0 +1,19 @@
+<div class="navigation-wrapper">
+  <!-- Tabs -->
+  <div class="tabs-holder">
+    <ul class="tabs">
+      <li *ngFor="let tab of tabs" [class.active]="isActive(tab.route)">
+        <a [routerLink]="tab.route">{{ tab.label }}</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Breadcrumbs -->
+  <div class="breadcrumbs-holder" *ngIf="breadcrumbs.length > 0">
+    <span *ngFor="let breadcrumb of breadcrumbs; let last = last">
+      <a (click)="navigateTo(breadcrumb)" style="cursor: pointer;">{{ breadcrumb.label }}</a>
+      <span *ngIf="!last" class="separator">»</span>
+    </span>
+    <a class="add-shortcut" style="cursor: pointer;">Add Shortcut</a>
+  </div>
+</div>

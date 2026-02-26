@@ -1,0 +1,39 @@
+/* Component specific styles */
+
+.breadcrumbs {
+  background: white;
+  padding: 10px 30px;
+  font-size: 11px;
+  color: #999;
+  border-bottom: 1px solid #ddd;
+  margin: 0;
+  min-height: 30px;
+}
+
+.breadcrumbs a {
+  color: #999;
+  text-decoration: none;
+  margin: 0 3px;
+  font-size: 11px;
+}
+
+.breadcrumbs a:hover {
+  color: #3993ba;
+  text-decoration: underline;
+}
+
+.breadcrumbs .separator {
+  color: #ccc;
+  margin: 0 8px;
+  font-size: 11px;
+}
+
+.breadcrumbs .add-shortcut {
+  color: #3993ba;
+  font-weight: normal;
+  font-size: 11px;
+}
+
+.breadcrumbs .add-shortcut:hover {
+  text-decoration: underline;
+}

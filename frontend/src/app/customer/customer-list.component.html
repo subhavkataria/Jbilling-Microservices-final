@@ -1,0 +1,444 @@
+<div id="main">
+  <div class="columns-holder">
+    <!-- Left Column - Filters -->
+    <div class="column" id="left-column">
+      <div class="heading">
+        <strong>Filters</strong>
+      </div>
+      
+      <div id="filters">
+        <ul class="accordion">
+          <li *ngFor="let filter of visibleFilters">
+            <div class="filter-header">
+              <span class="title" [class.active]="isFilterActive(filter)">{{ filter.label }}</span>
+              <a class="delete" (click)="removeFilter(filter.name)" title="Remove filter">×</a>
+            </div>
+            
+            <div class="filter-content">
+              <!-- IS PARENT dropdown -->
+              <div *ngIf="filter.name === 'isParent'" class="input-row">
+                <div class="select-bg">
+                  <select [(ngModel)]="filter.value" (change)="applyFilters()">
+                    <option *ngFor="let opt of filter.options" [ngValue]="opt.value">{{ opt.label }}</option>
+                  </select>
+                </div>
+                <label>Status</label>
+              </div>
+              
+              <!-- NEXT INVOICE DATE -->
+              <div *ngIf="filter.name === 'nextInvoiceDateFrom'">
+                <div class="input-row">
+                  <div class="input-bg">
+                    <input type="date" [(ngModel)]="filter.value" (change)="applyFilters()">
+                  </div>
+                  <label>From</label>
+                </div>
+                <div class="input-row">
+                  <div class="input-bg">
+                    <input type="date" (change)="applyFilters()">
+                  </div>
+                  <label>To</label>
+                </div>
+              </div>
+              
+              <!-- IS CHILD checkbox -->
+              <div *ngIf="filter.name === 'parentId'" class="input-row">
+                <input type="checkbox" [(ngModel)]="filter.value" (change)="applyFilters()" [id]="filter.name">
+                <label [for]="filter.name">Is Child</label>
+              </div>
+              
+              <!-- DELETED dropdown -->
+              <div *ngIf="filter.name === 'deleted'" class="input-row">
+                <div class="select-bg">
+                  <select [(ngModel)]="filter.value" (change)="applyFilters()">
+                    <option *ngFor="let opt of filter.options" [ngValue]="opt.value">{{ opt.label }}</option>
+                  </select>
+                </div>
+                <label>Deleted:</label>
+              </div>
+              
+              <!-- ID number input -->
+              <div *ngIf="filter.name === 'id'" class="input-row">
+                <div class="input-bg">
+                  <input type="number" [(ngModel)]="filter.value" (keyup.enter)="applyFilters()" placeholder="ID">
+                </div>
+                <label>ID</label>
+              </div>
+              
+              <!-- COMPANY text input -->
+              <div *ngIf="filter.name === 'company'" class="input-row">
+                <div class="input-bg">
+                  <input type="text" [(ngModel)]="filter.value" (keyup.enter)="applyFilters()" placeholder="Name">
+                </div>
+                <label>Name</label>
+              </div>
+              
+              <!-- LOGIN NAME text input -->
+              <div *ngIf="filter.name === 'userName'" class="input-row">
+                <div class="input-bg">
+                  <input type="text" [(ngModel)]="filter.value" (keyup.enter)="applyFilters()" placeholder="Name">
+                </div>
+                <label>Name</label>
+              </div>
+            </div>
+          </li>
+        </ul>
+        
+        <!-- Filter controls -->
+        <div class="btn-hold">
+          <a class="submit apply" (click)="applyFilters()">
+            <span>✓ APPLY FILTERS</span>
+          </a>
+          
+          <div class="dropdown" [class.open]="showFilterDropdown">
+            <a class="submit add" (click)="toggleFilterDropdown()">
+              <span>+ ADD FILTERS</span>
+            </a>
+            <div class="drop">
+              <ul *ngIf="hiddenFilters.length > 0">
+                <li *ngFor="let filter of hiddenFilters">
+                  <a (click)="addFilter(filter.name)">{{ filter.label }}</a>
+                </li>
+              </ul>
+              <div *ngIf="hiddenFilters.length === 0" style="padding: 8px 12px; color: #999; font-size: 11px;">
+                <em>All filters visible</em>
+              </div>
+            </div>
+          </div>
+          
+          <div class="row">
+            <a class="submit2 save" (click)="saveFilters()" title="Save filter set">
+              <span>SAVE</span>
+            </a>
+            <a class="submit2 load" (click)="loadFilters()" title="Load filter set">
+              <span>LOAD</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- RECENT ITEMS Section -->
+      <div class="menu-items">
+        <div class="heading">
+          <strong>RECENT ITEMS</strong>
+        </div>
+        <div class="list">
+          <ul>
+            <li *ngFor="let item of recentItems">
+              <a (click)="selectCustomer(item.customer)">{{ item.name }}</a>
+            </li>
+            <li *ngIf="recentItems.length === 0">
+              <span style="color: #999; font-style: italic;">No recent items</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Middle Column - Customer List (50%) -->
+    <div class="column" id="customer-list">
+            <div *ngIf="loading" class="loading">Loading customers...</div>
+      
+      <div *ngIf="error" class="msg-box error">
+        {{ error }}
+        <br><br>
+        <strong>Troubleshooting:</strong>
+        <ul>
+          <li>Check if API Gateway is running on port 8080</li>
+          <li>Check if Customer Service is running on port 8081</li>
+          <li>Check if Eureka Server is running on port 8761</li>
+          <li>Open browser console (F12) for more details</li>
+        </ul>
+        <button (click)="loadCustomers()" style="margin-top: 10px;">Retry</button>
+      </div>
+
+      <div class="table-box" *ngIf="!loading && !error && customers.length > 0">
+        <table id="users" cellspacing="0" cellpadding="0">
+          <thead>
+            <tr>
+              <th (click)="sortBy('userName')" style="cursor: pointer;">
+                NAME
+                <span *ngIf="sortField === 'userName'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+              </th>
+              <th (click)="sortBy('company')" style="cursor: pointer;">
+                OWNING COMPANY
+                <span *ngIf="sortField === 'company'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+              </th>
+              <th class="small" (click)="sortBy('id')" style="cursor: pointer;">
+                USER ID
+                <span *ngIf="sortField === 'id'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+              </th>
+              <th class="tiny2" (click)="sortBy('userStatus')" style="cursor: pointer;">
+                STATUS
+                <span *ngIf="sortField === 'userStatus'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+              </th>
+              <th class="small">BALANCE</th>
+              <th class="tiny3">PARENT/CHILD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let customer of customers; trackBy: trackByCustomerId" [class.active]="isCustomerSelected(customer)">
+              <td>
+                <a class="cell double" (click)="selectCustomer(customer)">
+                  <strong>
+                    <span *ngIf="customer.contact?.firstName || customer.contact?.lastName">
+                      {{ customer.contact?.firstName }} {{ customer.contact?.lastName }}
+                    </span>
+                    <span *ngIf="!customer.contact?.firstName && !customer.contact?.lastName">
+                      {{ customer.username }}
+                    </span>
+                  </strong>
+                  <em>{{ customer.contact?.organizationName }}</em>
+                </a>
+              </td>
+              <td>
+                <a class="cell" (click)="selectCustomer(customer)">
+                  <span>{{ customer.company || 'Prancing Pony' }}</span>
+                </a>
+              </td>
+              <td>
+                <a class="cell" (click)="selectCustomer(customer)">
+                  <span>{{ customer.userId }}</span>
+                </a>
+              </td>
+              <td class="center">
+                <a class="cell" (click)="selectCustomer(customer)">
+                  <span>{{ customer.status || 'Active' }}</span>
+                </a>
+              </td>
+              <td>
+                <a class="cell" (click)="selectCustomer(customer)">
+                  <span>US${{ (customer.dynamicBalance || 0) | number:'1.2-2' }}</span>
+                </a>
+              </td>
+              <td class="center">
+                <span *ngIf="customer.isParent">
+                  <img src="assets/images/icon18.gif" alt="parent" />
+                </span>
+                <span *ngIf="customer.parentId && !customer.isParent">
+                  <img src="assets/images/icon19.gif" alt="child" />
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <!-- Pagination Controls - matching legacy jBilling -->
+        <div class="pager-box">
+          <div class="row">
+            <div class="results">
+              Show max results:
+              <ng-container *ngFor="let size of pageSizeOptions">
+                <span *ngIf="pageSize === size">{{ size }}</span>
+                <a *ngIf="pageSize !== size" (click)="changePageSize(size)">{{ size }}</a>
+              </ng-container>
+            </div>
+            <div class="download">
+              <a (click)="downloadCSV()" class="download-link">
+                <span class="download-icon">⬇</span> Download CSV
+              </a>
+            </div>
+          </div>
+          
+          <div class="row">
+            <a (click)="onPageChange(0)" [class.disabled]="currentPage === 0">« First</a>
+            <a (click)="onPageChange(currentPage - 1)" [class.disabled]="currentPage === 0">‹ Previous</a>
+            <span>Showing {{ getStartRecord() }} to {{ getEndRecord() }} of {{ totalElements }}</span>
+            <a (click)="onPageChange(currentPage + 1)" [class.disabled]="currentPage >= totalPages - 1">Next ›</a>
+            <a (click)="onPageChange(totalPages - 1)" [class.disabled]="currentPage >= totalPages - 1">Last »</a>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!loading && !error && customers.length === 0" class="no-data">
+        <div class="heading"><strong><em>No customers found</em></strong></div>
+        <div class="box"><div class="sub-box"><em>No customers match your search criteria</em></div></div>
+        <div class="btn-box">
+          <a class="submit add" (click)="createCustomer()">
+            <span>Create First Customer</span>
+          </a>
+        </div>
+      </div>
+      
+      <div class="btn-box">
+        <a class="submit add" (click)="createCustomer()">
+          <span>Create</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column - Customer Details -->
+    <div class="column" id="customer-details">
+      <div *ngIf="selectedCustomer">
+        <div class="heading">
+          <strong>
+            <span *ngIf="selectedCustomer.contact?.firstName || selectedCustomer.contact?.lastName">
+              {{ selectedCustomer.contact?.firstName }} {{ selectedCustomer.contact?.lastName }}
+            </span>
+            <span *ngIf="!selectedCustomer.contact?.firstName && !selectedCustomer.contact?.lastName">
+              {{ selectedCustomer.username }}
+            </span>
+          </strong>
+        </div>
+        <div class="box">
+          <div class="sub-box">
+            <em *ngIf="selectedCustomer.contact?.organizationName">{{ selectedCustomer.contact?.organizationName }}</em>
+          </div>
+        </div>
+
+        <!-- RESELLER ORGANIZATION Section -->
+        <div class="heading">
+          <strong>RESELLER ORGANIZATION</strong>
+        </div>
+        <div class="box">
+          <div class="sub-box">
+            <div class="section-heading">USER</div>
+            <table class="dataTable" cellspacing="0" cellpadding="0">
+              <tbody>
+                <tr>
+                  <td>User ID</td>
+                  <td class="value">{{ selectedCustomer.userId }} <a class="icon-link" title="View user">🔍</a></td>
+                </tr>
+                <tr>
+                  <td>Login Name</td>
+                  <td class="value">{{ selectedCustomer.username }}</td>
+                </tr>
+                <tr>
+                  <td>Company</td>
+                  <td class="value">{{ selectedCustomer.company || 'Prancing Pony' }} <a class="icon-link" title="View company">🔍</a></td>
+                </tr>
+                <tr>
+                  <td>Status</td>
+                  <td class="value">{{ selectedCustomer.status || 'Active' }}</td>
+                </tr>
+                <tr>
+                  <td>Locked?</td>
+                  <td class="value">{{ selectedCustomer.locked ? 'Yes' : 'No' }}</td>
+                </tr>
+                <tr>
+                  <td>Created Date</td>
+                  <td class="value">{{ selectedCustomer.createdDate | date:'MM/dd/yyyy' }}</td>
+                </tr>
+                <tr *ngIf="selectedCustomer.linkedUserCode">
+                  <td>Linked User Code</td>
+                  <td class="value">{{ selectedCustomer.linkedUserCode }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ACCOUNT Section -->
+        <div class="heading">
+          <strong>ACCOUNT</strong>
+        </div>
+        <div class="box">
+          <div class="sub-box">
+            <table class="dataTable" cellspacing="0" cellpadding="0">
+              <tbody>
+                <tr>
+                  <td>Last Order Date</td>
+                  <td class="value">
+                    <span *ngIf="selectedCustomer.lastOrderDate">{{ selectedCustomer.lastOrderDate | date:'MM/dd/yyyy' }}</span>
+                    <a *ngIf="selectedCustomer.lastOrderDate" class="link">Show all orders</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Last Invoiced Date</td>
+                  <td class="value">
+                    <span *ngIf="selectedCustomer.lastInvoicedDate">{{ selectedCustomer.lastInvoicedDate | date:'MM/dd/yyyy' }}</span>
+                    <a *ngIf="selectedCustomer.lastInvoicedDate" class="link">Show all invoices</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Last Payment Date</td>
+                  <td class="value">
+                    <span *ngIf="selectedCustomer.lastPaymentDate">{{ selectedCustomer.lastPaymentDate | date:'MM/dd/yyyy' }}</span>
+                    <a *ngIf="selectedCustomer.lastPaymentDate" class="link">Show all payments</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Next Invoice Date</td>
+                  <td class="value">{{ selectedCustomer.nextInvoiceDate | date:'MM/dd/yyyy' }}</td>
+                </tr>
+                <tr>
+                  <td>Billing Cycle</td>
+                  <td class="value">{{ selectedCustomer.billingCycle || '1 Monthly' }}</td>
+                </tr>
+                <tr>
+                  <td>Due Date</td>
+                  <td class="value">{{ selectedCustomer.dueDate | date:'MM/dd/yyyy' }}</td>
+                </tr>
+                <tr>
+                  <td>Latest Invoice</td>
+                  <td class="value">{{ selectedCustomer.latestInvoice }}</td>
+                </tr>
+                <tr>
+                  <td>Status</td>
+                  <td class="value">{{ selectedCustomer.status || 'Active' }}</td>
+                </tr>
+                <tr>
+                  <td>Total Owed</td>
+                  <td class="value">US${{ (selectedCustomer.totalOwed || 0) | number:'1.2-2' }}</td>
+                </tr>
+                <tr>
+                  <td>Lifetime revenue</td>
+                  <td class="value">US${{ (selectedCustomer.lifetimeRevenue || 0) | number:'1.2-2' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ASSETS Section -->
+        <div class="heading">
+          <strong>ASSETS</strong>
+        </div>
+        <div class="box">
+          <div class="sub-box">
+            <table class="dataTable assets-table" cellspacing="0" cellpadding="0">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>IDENTIFIER</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="2" style="text-align: center; padding: 10px;"><em>No assets</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-box">
+          <a class="submit order" title="Create Order">
+            <span>✓ CREATE ORDER</span>
+          </a>
+          <a class="submit payment" title="Make Payment">
+            <span>$ MAKE PAYMENT</span>
+          </a>
+          <a class="submit edit" (click)="editSelectedCustomer()">
+            <span>✎ EDIT</span>
+          </a>
+          <a class="submit delete" title="Delete Customer">
+            <span>✕ DELETE</span>
+          </a>
+        </div>
+      </div>
+      
+      <div *ngIf="!selectedCustomer" class="placeholder-message">
+        <div class="heading">
+          <strong>Customer Details</strong>
+        </div>
+        <div class="box">
+          <div class="sub-box">
+            <p><em>Select a customer to view details</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
